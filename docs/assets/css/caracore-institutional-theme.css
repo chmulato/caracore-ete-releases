@@ -1,0 +1,83 @@
+/* Camada institucional Cara Core Informatica — vitrine Minerador 4.0 ETE.
+   Reaponta os tokens cc-i-* de caracore-institutional-components.css para a
+   paleta escura desta loja e concentra o layout da barra e do rodape.
+   Nao altera links de download, versoes, tamanhos, hashes nem metadados SEO.
+   Carregar depois de caracore-institutional-components.css. */
+
+/* Variante escura: aplicada na propria barra e no proprio rodape (class no
+   elemento), e nunca no <body>, para nao herdar cor de texto em paginas
+   claras da vitrine (apostila, artigo, index_v2, licencas). */
+.cc-i-topbar--dark,
+.cc-i-foot--dark {
+  --cc-i-surface: #252a30;
+  --cc-i-border: #373e47;
+  --cc-i-text: #e6edf3;
+  --cc-i-muted: #9aa4b0;
+  --cc-i-link: #58a6ff;
+  --cc-i-accent: #d4a853;
+}
+
+.cc-i-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  width: min(960px, calc(100% - 32px));
+  margin: 14px auto 0;
+  padding: 8px 14px;
+  border: 1px solid var(--cc-i-border);
+  border-left: 3px solid var(--cc-i-accent);
+  border-radius: 10px;
+  background: var(--cc-i-surface);
+  color: var(--cc-i-text);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.cc-i-topbar-sep {
+  color: var(--cc-i-muted);
+  user-select: none;
+}
+
+.cc-i-backlink {
+  color: var(--cc-i-link);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.cc-i-backlink:hover,
+.cc-i-backlink:focus-visible {
+  text-decoration: underline;
+}
+
+.cc-i-backlink:focus-visible {
+  outline: 2px solid var(--cc-i-link);
+  outline-offset: 2px;
+}
+
+.cc-i-foot {
+  width: min(960px, calc(100% - 32px));
+  margin: 30px auto 8px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--cc-i-border);
+  color: var(--cc-i-muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media (max-width: 639px) {
+  .cc-i-topbar {
+    gap: 1px 6px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-i-backlink {
+    transition: none;
+  }
+}
