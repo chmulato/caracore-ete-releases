@@ -1,0 +1,105 @@
+/* Natal 2026 — camada sazonal da vitrine Minerador 4.0 ETE (Cara Core Informática).
+   Mecanismo comum ao ecossistema: a folha só pinta o que já existe. A camada é opt-in por
+   elemento (a classe cc-natal entra no bloco do título da página) e o selo cc-natal-selo
+   marca a temporada. Nenhuma versão, hash, tamanho, preço, link de download ou metadado
+   SEO/JSON-LD muda por esta folha.
+   Paleta: pinheiro institucional #1f4d3d com o cobre do circuito hidráulico (#b87333), no
+   lugar do latão — o tom químico da vitrine fica preservado e o brilho natalino vem do
+   metal, não de vermelho/verde de enfeite. */
+:root {
+  --cc-natal-pin: #1f4d3d;
+  --cc-natal-pin-claro: #7eb89c;
+  --cc-natal-latao: #a8873f;
+  --cc-natal-cobre: #b87333;
+}
+
+.cc-natal { position: relative; }
+
+/* fita superior discreta: 3 px, pinho nas bordas, cobre no centro */
+.cc-natal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    rgba(31, 77, 61, 0) 0%,
+    var(--cc-natal-pin) 14%,
+    var(--cc-natal-cobre) 50%,
+    var(--cc-natal-pin) 86%,
+    rgba(31, 77, 61, 0) 100%);
+  pointer-events: none;
+}
+
+/* filete de pés, sóbrio, recuado das bordas */
+.cc-natal::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 1.35rem;
+  right: 1.35rem;
+  height: 1px;
+  background: linear-gradient(90deg,
+    rgba(184, 115, 51, 0) 0%,
+    rgba(184, 115, 51, .55) 50%,
+    rgba(184, 115, 51, 0) 100%);
+  pointer-events: none;
+}
+
+.cc-natal-selo {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  vertical-align: middle;
+  gap: .4rem;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  background: var(--cc-natal-pin);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(184, 115, 51, .5);
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+
+.cc-natal-selo::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cc-natal-cobre);
+}
+
+/* fundos escuros medidos nesta vitrine: acesso-codigo-fonte, investidores_onepager,
+   painel-simbiotico (body com --bg-dark) */
+.cc-natal--escuro::before,
+body.bg-dark .cc-natal::before {
+  background: linear-gradient(90deg,
+    rgba(126, 184, 156, 0) 0%,
+    rgba(126, 184, 156, .85) 14%,
+    var(--cc-natal-cobre) 50%,
+    rgba(126, 184, 156, .85) 86%,
+    rgba(126, 184, 156, 0) 100%);
+}
+
+.cc-natal--escuro::after,
+body.bg-dark .cc-natal::after {
+  background: linear-gradient(90deg,
+    rgba(200, 143, 84, 0) 0%,
+    rgba(200, 143, 84, .5) 50%,
+    rgba(200, 143, 84, 0) 100%);
+}
+
+@media (max-width: 420px) {
+  .cc-natal-selo { font-size: .68rem; padding: .18rem .5rem; }
+  .cc-natal::after { left: .9rem; right: .9rem; }
+}
+
+@media print {
+  .cc-natal::before,
+  .cc-natal::after,
+  .cc-natal-selo { display: none; }
+}
