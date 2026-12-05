@@ -69,6 +69,25 @@
   text-align: center;
 }
 
+/* Duas linhas no rodape: assinatura com CNPJ e links canonicos. O reset
+   evita que a margem padrao do <p> estique a faixa institucional. */
+.cc-i-foot p {
+  margin: 0;
+}
+
+.cc-i-foot p + p {
+  margin-top: 6px;
+}
+
+/* Rodape em pagina clara. O secundario da camada institucional compartilhada
+   (#5d6f82) rende 4,06:1 sobre o corpo azul-claro da apostila e 4,27:1 sobre o
+   creme das licencas, abaixo do piso AA de 4,5:1. O tom abaixo mantem a
+   familia do cinza-azul e passa nas quatro claridades medidas (4,76:1 ou mais).
+   So o rodape claro: a variante --dark e a barra superior nao se mexem. */
+.cc-i-foot:not(.cc-i-foot--dark) {
+  --cc-i-muted: #526475;
+}
+
 @media (max-width: 639px) {
   .cc-i-topbar {
     gap: 1px 6px;
