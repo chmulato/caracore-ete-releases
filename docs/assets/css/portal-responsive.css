@@ -115,10 +115,12 @@ body.download-page .wrapper {
 }
 
 /* ----- Portal index (classe no body) ----- */
+/* Mesma coluna das outras paginas (900) e das outras lojas; o bloco so fica
+   para somar a safe-area dos dois lados, ja que o gutter base e do body. */
 body.ete-portal-index .wrapper {
-  max-width: 100%;
-  padding-left: max(12px, env(safe-area-inset-left));
-  padding-right: max(12px, env(safe-area-inset-right));
+  max-width: 900px;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   box-sizing: border-box;
 }
 

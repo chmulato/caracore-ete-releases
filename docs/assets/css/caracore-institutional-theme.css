@@ -22,7 +22,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 8px;
-  width: min(960px, calc(100% - 32px));
+  width: min(900px, calc(100% - 32px));
+  box-sizing: border-box;
   margin: 14px auto 0;
   padding: 8px 14px;
   border: 1px solid var(--cc-i-border);
@@ -57,7 +58,8 @@
 }
 
 .cc-i-foot {
-  width: min(960px, calc(100% - 32px));
+  width: min(900px, calc(100% - 32px));
+  box-sizing: border-box;
   margin: 30px auto 8px;
   padding: 12px 0 0;
   border-top: 1px solid var(--cc-i-border);
