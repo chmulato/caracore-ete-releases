@@ -53,6 +53,11 @@
   nav.appendChild(inner);
 
   if (document.body) {
-    document.body.insertBefore(nav, document.body.firstChild);
+    var faixa = document.querySelector('.cc-i-topbar');
+    if (faixa && faixa.parentNode === document.body) {
+      document.body.insertBefore(nav, faixa.nextSibling);
+    } else {
+      document.body.insertBefore(nav, document.body.firstChild);
+    }
   }
 })();

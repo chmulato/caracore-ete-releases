@@ -140,3 +140,90 @@ body.cc-i-page .cc-i-foot {
     transition: none;
   }
 }
+
+
+/* ---------------------------------------------------------------------
+   Barra de navegacao do produto (Minerador 4.0 ETE) no mesmo ritmo da faixa
+   institucional: a mesma coluna contida, a mesma caixa, a marca a esquerda.
+   Em desktop, uma linha so; abaixo de 992 px cada vitrine usa o proprio menu
+   retratil, e onde nao ha botao os links enrolam dentro da mesma caixa.
+   Nenhum link, versao, hash, tamanho ou preco e tocado por este bloco.
+   Marcador: cc-i-product-nav
+   --------------------------------------------------------------------- */
+nav.vitrine-nav {
+  width: min(900px, 100%);
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  margin: 8px auto 0;
+  padding: 8px 14px;
+  border: 1px solid var(--cc-i-border);
+  border-left: 3px solid var(--cc-i-accent);
+  border-radius: 10px;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  position: static;
+  z-index: auto;
+}
+
+/* O container proprio da barra perde a largura herdada e preenche a caixa. */
+nav.vitrine-nav > .vitrine-nav-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+}
+
+/* A marca abre a linha e empurra os links; o tamanho casa com a faixa de cima. */
+nav.vitrine-nav .navbar-brand,
+nav.vitrine-nav .vitrine-brand {
+  margin-right: auto;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+/* Sem menu retratil a barra ja vem em linha, enrolando no preciso. */
+nav.vitrine-nav .vitrine-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+
+nav.vitrine-nav .nav-link,
+nav.vitrine-nav .vitrine-links a {
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  nav.vitrine-nav {
+    margin: 6px auto 0;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  nav.vitrine-nav .navbar-brand,
+  nav.vitrine-nav .vitrine-brand {
+    font-size: 0.8rem;
+  }
+
+  nav.vitrine-nav > .vitrine-nav-inner {
+    gap: 2px 10px;
+  }
+
+  nav.vitrine-nav .nav-link,
+  nav.vitrine-nav .vitrine-links a {
+    padding: 3px 7px;
+  }
+}
+
+@media print {
+  nav.vitrine-nav {
+    display: none;
+  }
+}
