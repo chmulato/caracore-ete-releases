@@ -1,8 +1,14 @@
 /* Camada institucional Cara Core Informatica — vitrine Minerador 4.0 ETE.
-   Reaponta os tokens cc-i-* de caracore-institutional-components.css para a
-   paleta escura desta loja e concentra o layout da barra e do rodape.
+   Padrao comum de topo e rodape nas tres vitrines educacionais (ETE, Reino
+   OIDC, Circuito Ferradura): geometria identica, cor propria do produto.
+   Os tokens cc-i-* de base vem de caracore-institutional-components.css;
+   este arquivo define a geometria, o acento e a variante escura.
    Nao altera links de download, versoes, tamanhos, hashes nem metadados SEO.
    Carregar depois de caracore-institutional-components.css. */
+
+:root {
+  --cc-i-accent: #a1741a;
+}
 
 /* Variante escura: aplicada na propria barra e no proprio rodape (class no
    elemento), e nunca no <body>, para nao herdar cor de texto em paginas
@@ -17,12 +23,21 @@
   --cc-i-accent: #d4a853;
 }
 
-.cc-i-topbar {
+/* Geometria canonica: 900 px contidos, uma linha no desktop, duas no mobile.
+   O par body.cc-i-page neutraliza o bloco de 980 px da folha de componentes
+   (mesma especificidade, cascade posterior) para que as tres vitrines fechem
+   na mesma largura e na mesma altura. O par `width` + `max-width` encosta a
+   faixa na coluna da propria pagina: o reentrance de 32 px so vale quando o
+   corpo ja nao tem padding; somando ao do produto a faixa ficava 32 px mais
+   estreita que o conteudo, medido em 24 paginas @390. */
+.cc-i-topbar,
+body.cc-i-page .cc-i-topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 8px;
-  width: min(900px, calc(100% - 32px));
+  width: min(900px, 100%);
+  max-width: calc(100vw - 32px);
   box-sizing: border-box;
   margin: 14px auto 0;
   padding: 8px 14px;
@@ -57,12 +72,21 @@
   outline-offset: 2px;
 }
 
-.cc-i-foot {
-  width: min(900px, calc(100% - 32px));
+/* Banda do rodape: autopintada com os mesmos tokens do chip do topo, porque o
+   fundo hospedeiro muda de pagina para pagina (claro, escuro, gradiente) e um
+   texto secundario sobre fundo incerto nao fecha contraste AA. */
+.cc-i-foot,
+body.cc-i-page .cc-i-foot {
+  display: block;
+  width: min(900px, 100%);
+  max-width: calc(100vw - 32px);
   box-sizing: border-box;
   margin: 30px auto 8px;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--cc-i-border);
+  padding: 12px 14px;
+  border: 1px solid var(--cc-i-border);
+  border-left: 3px solid var(--cc-i-accent);
+  border-radius: 10px;
+  background: var(--cc-i-surface);
   color: var(--cc-i-muted);
   font-size: 0.8rem;
   line-height: 1.7;
@@ -89,11 +113,25 @@
 }
 
 @media (max-width: 639px) {
-  .cc-i-topbar {
+  .cc-i-topbar,
+  body.cc-i-page .cc-i-topbar {
     gap: 1px 6px;
     margin-top: 10px;
     padding: 8px 12px;
     font-size: 0.8rem;
+  }
+
+  .cc-i-foot,
+  body.cc-i-page .cc-i-foot {
+    margin-top: 24px;
+    padding: 10px 12px;
+  }
+}
+
+@media print {
+  .cc-i-topbar,
+  .cc-i-foot {
+    display: none;
   }
 }
 
