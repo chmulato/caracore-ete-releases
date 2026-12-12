@@ -279,12 +279,23 @@
             margin-bottom: 15px;
         }
 
-        /* Responsividade — sidebar fixa → empilhada (tablet / telemóvel) */
-        @media (max-width: 900px) {
+        /* Desktop intermediario (~1280px): a sidebar e position: fixed, logo fica
+           relativa ao viewport e nao ocupa fluxo. O deslocamento tem de vir do
+           body — assim os filhos directos do body (barra institucional, rodape)
+           e o .main-content ficam todos a direita dos 280px em vez de passarem
+           por baixo da sidebar. */
+        @media (min-width: 901px) {
             body {
-                flex-direction: column;
+                padding-left: 280px;
             }
 
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        /* Responsividade — sidebar fixa → empilhada (tablet / telemóvel) */
+        @media (max-width: 900px) {
             .sidebar {
                 width: 100%;
                 height: auto;

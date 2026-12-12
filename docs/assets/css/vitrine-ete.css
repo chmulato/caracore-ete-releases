@@ -167,6 +167,17 @@ body.ete-vitrine-doc {
   background: #16181c;
   padding: 2px 6px;
   border-radius: 4px;
+  /* Identificadores e caminhos sem espaco (calcular_vpl_fluxo_mensal_uniforme,
+     C:\Users\<utilizador>\AppData\Roaming\Minerador40) definem a largura minima
+     da celula e estouram a pagina no telemovel. O motor de quebra nao parte
+     depois de "\" nem de "_" sem esta linha. */
+  overflow-wrap: anywhere;
+}
+
+/* Piso de largura para tabela rolavel: sem isto a tabela se esmaga em vez de
+   rolar dentro do wrapper. Vale so para as tabelas que estao em wrapper. */
+.vitrine-prose .table-responsive table {
+  min-width: 420px;
 }
 
 .vitrine-prose pre {

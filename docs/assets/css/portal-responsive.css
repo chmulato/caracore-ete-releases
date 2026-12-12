@@ -151,10 +151,26 @@ body.ete-portal-index .wrapper {
 
 /* ----- One-pager investidores ----- */
 body.ete-portal-invest .wrap {
-  max-width: 100%;
   padding-left: max(12px, env(safe-area-inset-left));
   padding-right: max(12px, env(safe-area-inset-right));
   box-sizing: border-box;
+}
+
+/* A coluna contida de 920px (page-investidores-onepager.css) volta a valer no
+   desktop. So abaixo dela o conteudo corre de ponta a ponta, que e o mesmo
+   padrao ja usado por body.ete-portal-loja .wrapper acima. */
+@media (max-width: 919px) {
+  body.ete-portal-invest .wrap {
+    max-width: 100%;
+  }
+}
+
+/* offer-table tem 4 colunas de prosa: sem piso de largura ela se esmaga em vez
+   de rolar dentro do wrapper .table-responsive. */
+@media (max-width: 639px) {
+  body.ete-portal-invest .offer-table {
+    min-width: 560px;
+  }
 }
 
 @media (max-width: 639px) {
@@ -226,6 +242,24 @@ body.ete-portal-invest .wrap {
 body.ete-portal-apostila {
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
+}
+
+/* Banda de tablet (640-899): .page faz width:100% com max-width:900px, entao
+   entre 640 e 899 px ele encosta nas duas bordas e nao respira. O amortecimento
+   vai no body — as duas laterais ficam iguais e a pagina continua centrada. */
+@media (min-width: 640px) and (max-width: 899px) {
+  body.ete-portal-apostila {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+}
+
+/* Tabelas da apostila (3 e 4 colunas de prosa): sem piso de largura elas se
+   esmagam em vez de rolar dentro do wrapper .table-responsive. */
+@media (max-width: 899px) {
+  body.ete-portal-apostila .table-responsive table {
+    min-width: 520px;
+  }
 }
 
 @media (max-width: 639px) {
