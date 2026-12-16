@@ -1,0 +1,20 @@
+{
+ "formato": "m40-engine/1",
+ "arquivos": [
+  "etecore/__init__.py",
+  "etecore/cascade.py",
+  "etecore/data/constantes.json",
+  "etecore/data/metais_solubilidade.json",
+  "etecore/data/perfis_feedstock.json",
+  "etecore/economy.py",
+  "etecore/environmental.py",
+  "etecore/errors.py",
+  "etecore/feedstock.py",
+  "etecore/lab.py",
+  "etecore/refdata.py",
+  "etecore/teaching.py",
+  "json_edge.py",
+  "pwa_bridge.py",
+  "validators.py"
+ ]
+}

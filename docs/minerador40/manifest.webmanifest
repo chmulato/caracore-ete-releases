@@ -1,0 +1,46 @@
+{
+  "name": "Campo Largo: Minerador 4.0 (offline)",
+  "short_name": "Minerador 4.0",
+  "description": "Cálculo de separação, dosagem e refino de terras raras no navegador, sem servidor e sem licença de hardware. Produto da Caracol Lab Escola e Aprendizado, com suporte técnico da Cara Core Informática por WhatsApp e Telegram.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "minerador40-pwa",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["utilities", "education", "productivity"],
+  "icons": [
+    {
+      "src": "icones/caracol-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/caracol-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/caracol-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icones/caracol.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    { "name": "pH ótimo", "short_name": "pH", "url": "./#ph-otimo" },
+    { "name": "Dosagem de reagente", "short_name": "Dosagem", "url": "./#dosagem" },
+    { "name": "Cascata de refino", "short_name": "Cascata", "url": "./#cascata" }
+  ]
+}

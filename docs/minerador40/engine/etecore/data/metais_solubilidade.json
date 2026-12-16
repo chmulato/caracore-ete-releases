@@ -1,0 +1,228 @@
+{
+ "arquivo": "metais_solubilidade.json",
+ "dados": [
+  {
+   "id": 18,
+   "kps_hidroxido": 1.3e-33,
+   "kps_oxalato": 1e-26,
+   "massa_atomica": 26.98,
+   "nome_elemento": "Alumínio",
+   "raio_ionico": 53.5,
+   "simbolo": "Al",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 19,
+   "kps_hidroxido": 5.5e-06,
+   "kps_oxalato": 2.3e-09,
+   "massa_atomica": 40.08,
+   "nome_elemento": "Cálcio",
+   "raio_ionico": 100.0,
+   "simbolo": "Ca",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 2
+  },
+  {
+   "id": 2,
+   "kps_hidroxido": 6e-22,
+   "kps_oxalato": 1.5e-28,
+   "massa_atomica": 140.12,
+   "nome_elemento": "Cério",
+   "raio_ionico": 101.0,
+   "simbolo": "Ce",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 10,
+   "kps_hidroxido": 2.5e-23,
+   "kps_oxalato": 3e-29,
+   "massa_atomica": 162.5,
+   "nome_elemento": "Disprósio",
+   "raio_ionico": 91.2,
+   "simbolo": "Dy",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 12,
+   "kps_hidroxido": 1e-23,
+   "kps_oxalato": 2e-29,
+   "massa_atomica": 167.26,
+   "nome_elemento": "Érbio",
+   "raio_ionico": 89.0,
+   "simbolo": "Er",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 7,
+   "kps_hidroxido": 9.3e-23,
+   "kps_oxalato": 5e-29,
+   "massa_atomica": 151.96,
+   "nome_elemento": "Európio",
+   "raio_ionico": 94.7,
+   "simbolo": "Eu",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 17,
+   "kps_hidroxido": 4e-38,
+   "kps_oxalato": 2.1e-25,
+   "massa_atomica": 55.85,
+   "nome_elemento": "Ferro",
+   "raio_ionico": 64.5,
+   "simbolo": "Fe",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 8,
+   "kps_hidroxido": 7.1e-23,
+   "kps_oxalato": 4e-29,
+   "massa_atomica": 157.25,
+   "nome_elemento": "Gadolínio",
+   "raio_ionico": 93.8,
+   "simbolo": "Gd",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 11,
+   "kps_hidroxido": 1.6e-23,
+   "kps_oxalato": 2.5e-29,
+   "massa_atomica": 164.93,
+   "nome_elemento": "Hólmio",
+   "raio_ionico": 90.1,
+   "simbolo": "Ho",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 1,
+   "kps_hidroxido": 1e-19,
+   "kps_oxalato": 2e-27,
+   "massa_atomica": 138.91,
+   "nome_elemento": "Lantânio",
+   "raio_ionico": 103.2,
+   "simbolo": "La",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 15,
+   "kps_hidroxido": 2.5e-24,
+   "kps_oxalato": 1e-29,
+   "massa_atomica": 174.97,
+   "nome_elemento": "Lutécio",
+   "raio_ionico": 86.1,
+   "simbolo": "Lu",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 20,
+   "kps_hidroxido": 1.8e-11,
+   "kps_oxalato": 8.6e-05,
+   "massa_atomica": 24.31,
+   "nome_elemento": "Magnésio",
+   "raio_ionico": 72.0,
+   "simbolo": "Mg",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 2
+  },
+  {
+   "id": 4,
+   "kps_hidroxido": 1.9e-22,
+   "kps_oxalato": 1e-28,
+   "massa_atomica": 144.24,
+   "nome_elemento": "Neodímio",
+   "raio_ionico": 98.3,
+   "simbolo": "Nd",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 5,
+   "kps_hidroxido": 3e-21,
+   "kps_oxalato": 8e-29,
+   "massa_atomica": 145.0,
+   "nome_elemento": "Promécio",
+   "raio_ionico": 97.0,
+   "simbolo": "Pm",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 3,
+   "kps_hidroxido": 3e-22,
+   "kps_oxalato": 1.2e-28,
+   "massa_atomica": 140.91,
+   "nome_elemento": "Praseodímio",
+   "raio_ionico": 99.0,
+   "simbolo": "Pr",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 6,
+   "kps_hidroxido": 1e-22,
+   "kps_oxalato": 6e-29,
+   "massa_atomica": 150.36,
+   "nome_elemento": "Samário",
+   "raio_ionico": 95.8,
+   "simbolo": "Sm",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 9,
+   "kps_hidroxido": 4e-23,
+   "kps_oxalato": 3.5e-29,
+   "massa_atomica": 158.93,
+   "nome_elemento": "Térbio",
+   "raio_ionico": 92.3,
+   "simbolo": "Tb",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 13,
+   "kps_hidroxido": 6.3e-24,
+   "kps_oxalato": 1.5e-29,
+   "massa_atomica": 168.93,
+   "nome_elemento": "Túlio",
+   "raio_ionico": 88.0,
+   "simbolo": "Tm",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 16,
+   "kps_hidroxido": 8e-23,
+   "kps_oxalato": 1.8e-29,
+   "massa_atomica": 88.91,
+   "nome_elemento": "Ítrio",
+   "raio_ionico": 90.0,
+   "simbolo": "Y",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  },
+  {
+   "id": 14,
+   "kps_hidroxido": 4e-24,
+   "kps_oxalato": 1.2e-29,
+   "massa_atomica": 173.05,
+   "nome_elemento": "Itérbio",
+   "raio_ionico": 86.8,
+   "simbolo": "Yb",
+   "temperatura_referencia_c": 25.0,
+   "valencia": 3
+  }
+ ],
+ "digest_sha256": "ef70d53639d9bdaf5bcc5cf7e088aaeee51266514c207427f20402d409f62c37",
+ "formato": "etecore-refdata/1",
+ "gerado_em": "2026-12-16T08:11:44"
+}

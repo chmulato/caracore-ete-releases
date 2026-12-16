@@ -1,0 +1,4 @@
+# A PWA e assinada arquivo a arquivo por SHA-256 no DIST_META.json da oficina.
+# Sem esta regra, core.autocrlf=true reescreveria os textos do lote em CRLF no
+# checkout e o hash servido deixaria de bater com o hash assinado.
+docs/minerador40/** -text

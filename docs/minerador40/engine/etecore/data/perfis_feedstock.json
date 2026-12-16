@@ -1,0 +1,243 @@
+{
+ "arquivo": "perfis_feedstock.json",
+ "dados": {
+  "composicoes": {
+   "apatita_registro": [
+    {
+     "concentracao_mol_l": 0.008,
+     "simbolo": "La"
+    },
+    {
+     "concentracao_mol_l": 0.012,
+     "simbolo": "Ce"
+    },
+    {
+     "concentracao_mol_l": 0.003,
+     "simbolo": "Pr"
+    },
+    {
+     "concentracao_mol_l": 0.01,
+     "simbolo": "Nd"
+    },
+    {
+     "concentracao_mol_l": 0.002,
+     "simbolo": "Sm"
+    },
+    {
+     "concentracao_mol_l": 0.001,
+     "simbolo": "Gd"
+    },
+    {
+     "concentracao_mol_l": 0.004,
+     "simbolo": "Y"
+    },
+    {
+     "concentracao_mol_l": 0.015,
+     "simbolo": "Fe"
+    },
+    {
+     "concentracao_mol_l": 0.008,
+     "simbolo": "Al"
+    },
+    {
+     "concentracao_mol_l": 0.05,
+     "simbolo": "Ca"
+    },
+    {
+     "concentracao_mol_l": 0.02,
+     "simbolo": "Mg"
+    }
+   ],
+   "bastnasita_china": [
+    {
+     "concentracao_mol_l": 0.02,
+     "simbolo": "La"
+    },
+    {
+     "concentracao_mol_l": 0.03,
+     "simbolo": "Ce"
+    },
+    {
+     "concentracao_mol_l": 0.005,
+     "simbolo": "Pr"
+    },
+    {
+     "concentracao_mol_l": 0.012,
+     "simbolo": "Nd"
+    },
+    {
+     "concentracao_mol_l": 0.002,
+     "simbolo": "Sm"
+    },
+    {
+     "concentracao_mol_l": 0.0003,
+     "simbolo": "Eu"
+    },
+    {
+     "concentracao_mol_l": 0.001,
+     "simbolo": "Gd"
+    },
+    {
+     "concentracao_mol_l": 0.003,
+     "simbolo": "Y"
+    },
+    {
+     "concentracao_mol_l": 0.025,
+     "simbolo": "Fe"
+    },
+    {
+     "concentracao_mol_l": 0.012,
+     "simbolo": "Al"
+    },
+    {
+     "concentracao_mol_l": 0.04,
+     "simbolo": "Ca"
+    },
+    {
+     "concentracao_mol_l": 0.018,
+     "simbolo": "Mg"
+    }
+   ],
+   "catalisador_automotivo": [
+    {
+     "concentracao_mol_l": 0.015,
+     "simbolo": "Ce"
+    },
+    {
+     "concentracao_mol_l": 0.008,
+     "simbolo": "La"
+    },
+    {
+     "concentracao_mol_l": 0.002,
+     "simbolo": "Pr"
+    },
+    {
+     "concentracao_mol_l": 0.003,
+     "simbolo": "Nd"
+    },
+    {
+     "concentracao_mol_l": 0.001,
+     "simbolo": "Y"
+    },
+    {
+     "concentracao_mol_l": 0.02,
+     "simbolo": "Fe"
+    },
+    {
+     "concentracao_mol_l": 0.01,
+     "simbolo": "Al"
+    },
+    {
+     "concentracao_mol_l": 0.015,
+     "simbolo": "Ca"
+    },
+    {
+     "concentracao_mol_l": 0.008,
+     "simbolo": "Mg"
+    }
+   ],
+   "lodo_ete_urbana": [
+    {
+     "concentracao_mol_l": 0.0005,
+     "simbolo": "La"
+    },
+    {
+     "concentracao_mol_l": 0.0008,
+     "simbolo": "Ce"
+    },
+    {
+     "concentracao_mol_l": 0.0002,
+     "simbolo": "Pr"
+    },
+    {
+     "concentracao_mol_l": 0.001,
+     "simbolo": "Nd"
+    },
+    {
+     "concentracao_mol_l": 0.0001,
+     "simbolo": "Sm"
+    },
+    {
+     "concentracao_mol_l": 0.0003,
+     "simbolo": "Y"
+    },
+    {
+     "concentracao_mol_l": 0.01,
+     "simbolo": "Fe"
+    },
+    {
+     "concentracao_mol_l": 0.005,
+     "simbolo": "Al"
+    },
+    {
+     "concentracao_mol_l": 0.03,
+     "simbolo": "Ca"
+    },
+    {
+     "concentracao_mol_l": 0.015,
+     "simbolo": "Mg"
+    }
+   ],
+   "reciclagem_imas_neodimio": [
+    {
+     "concentracao_mol_l": 0.025,
+     "simbolo": "Nd"
+    },
+    {
+     "concentracao_mol_l": 0.006,
+     "simbolo": "Pr"
+    },
+    {
+     "concentracao_mol_l": 0.003,
+     "simbolo": "Dy"
+    },
+    {
+     "concentracao_mol_l": 0.0005,
+     "simbolo": "Tb"
+    },
+    {
+     "concentracao_mol_l": 0.001,
+     "simbolo": "La"
+    },
+    {
+     "concentracao_mol_l": 0.001,
+     "simbolo": "Ce"
+    },
+    {
+     "concentracao_mol_l": 0.0005,
+     "simbolo": "Gd"
+    },
+    {
+     "concentracao_mol_l": 0.0002,
+     "simbolo": "Ho"
+    },
+    {
+     "concentracao_mol_l": 0.08,
+     "simbolo": "Fe"
+    },
+    {
+     "concentracao_mol_l": 0.002,
+     "simbolo": "Al"
+    },
+    {
+     "concentracao_mol_l": 0.005,
+     "simbolo": "Ca"
+    },
+    {
+     "concentracao_mol_l": 0.003,
+     "simbolo": "Mg"
+    }
+   ]
+  },
+  "nomes": [
+   "apatita_registro",
+   "lodo_ete_urbana",
+   "reciclagem_imas_neodimio",
+   "catalisador_automotivo",
+   "bastnasita_china"
+  ]
+ },
+ "digest_sha256": "2384ea20aedce40ba505b98ee54de0d6a43f11264430138546cdbd0455380b4f",
+ "formato": "etecore-refdata/1",
+ "gerado_em": "2026-12-16T08:11:44"
+}

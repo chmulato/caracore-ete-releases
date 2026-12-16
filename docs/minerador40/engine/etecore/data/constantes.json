@@ -1,0 +1,157 @@
+{
+ "arquivo": "constantes.json",
+ "dados": {
+  "ambiental": {
+   "dbo_bonus_max": 50.0,
+   "dbo_max_mg_l": 120.0,
+   "dqo_max_mg_l": 400.0,
+   "faixa_bonus_ph": [
+    6.5,
+    8.0
+   ],
+   "mensagem_aprovado": "Conformidade aprovada. Extração desbloqueada.",
+   "norma_ref": "CONAMA 430 / descarte seguro",
+   "ph_efluente_max": 9.0,
+   "ph_efluente_min": 6.0,
+   "score_aprovado_base": 80,
+   "score_aprovado_bonus": 10,
+   "score_reprovado_base": 50,
+   "score_reprovado_por_erro": 25
+  },
+  "campo": {
+   "amostras": 25,
+   "elementos": [
+    "La",
+    "Ce",
+    "Nd",
+    "Pr"
+   ],
+   "grid_teor": [
+    [
+     0.3,
+     0.5,
+     0.7,
+     0.5,
+     0.3
+    ],
+    [
+     0.5,
+     0.7,
+     0.9,
+     0.7,
+     0.5
+    ],
+    [
+     0.7,
+     0.9,
+     1.0,
+     0.9,
+     0.7
+    ],
+    [
+     0.5,
+     0.7,
+     0.9,
+     0.7,
+     0.5
+    ],
+    [
+     0.3,
+     0.5,
+     0.7,
+     0.5,
+     0.3
+    ]
+   ],
+   "local": "Parque Newton Puppi, Campo Largo",
+   "unidade": "concentração relativa"
+  },
+  "didatico": {
+   "arredonda_massa": 4,
+   "arredonda_ph_rejeito": 1,
+   "arredonda_pureza": 2,
+   "arredonda_receita": 2,
+   "arredonda_rejeito": 4,
+   "arredonda_sust": 1,
+   "fator_cambio": 5.0,
+   "gramas_por_kg": 1000.0,
+   "preco_usd_kg": 120,
+   "pureza_base": 95.0,
+   "pureza_fora_base": 95,
+   "pureza_fora_inclinacao": 5,
+   "pureza_fora_referencia_ph": 9.5,
+   "pureza_inclinacao_ph": 2,
+   "pureza_janela_ph": [
+    8.5,
+    10.5
+   ],
+   "pureza_max": 99.9,
+   "pureza_min": 70,
+   "pureza_referencia_ph": 9,
+   "rejeito_fracao_volume": 0.1,
+   "rejeito_ph_deslocamento": 0.5,
+   "roi_base": 100,
+   "roi_custo_fracao": 0.4,
+   "roi_piso_custo": 1,
+   "sust_base": 100,
+   "sust_inclinacao": 4,
+   "sust_max": 100,
+   "sust_min": 0,
+   "sust_referencia_ph": 9.5,
+   "volume_l_por_m3": 1000
+  },
+  "ete_real": {
+   "arredonda_ph_rejeito": 1,
+   "arredonda_rejeito": 4,
+   "arredonda_sust": 1,
+   "eficiencia_captura": 0.85,
+   "metal_alvo_lab": "Nd",
+   "rejeito_fracao_volume": 0.1,
+   "rejeito_ph_deslocamento": 0.5,
+   "sust_base": 70,
+   "sust_inclinacao_rendimento": 0.3,
+   "sust_max": 100
+  },
+  "mercado": {
+   "cerio_usd_kg": 5,
+   "historico_meses": [
+    "Jan",
+    "Fev",
+    "Mar",
+    "Abr",
+    "Mai",
+    "Jun"
+   ],
+   "lantanio_usd_kg": 8,
+   "neodimio_serie": [
+    110,
+    115,
+    118,
+    120,
+    119,
+    120
+   ],
+   "neodimio_usd_kg": 120,
+   "praseodimio_usd_kg": 95
+  },
+  "neutralizacao": {
+   "arredonda_kg": 2,
+   "custo_brl_por_kg": 0.8,
+   "kg_minimo": 0.1,
+   "kg_por_m3_por_ph": 0.5
+  },
+  "soberania": {
+   "escala_receita_divisor": 1000.0,
+   "escala_receita_fator": 2.0,
+   "limite_max": 100.0,
+   "peso_ambiental": 0.4,
+   "peso_mineracao": 0.6,
+   "peso_pureza": 0.4,
+   "peso_sustentabilidade": 0.4,
+   "peso_valor": 0.2
+  }
+ },
+ "digest_sha256": "2baa8d0b894d7db9fdbc150b076ed503a43c5d240dd15fe498b11c705aa0eb63",
+ "formato": "etecore-refdata/1",
+ "gerado_em": "2026-12-16T08:11:44"
+}
