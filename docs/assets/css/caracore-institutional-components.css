@@ -44,3 +44,7 @@ body.cc-i-page .cc-i-muted {
 body.cc-i-page .cc-i-card {
   border-radius: 12px;
 }
+
+/* Marca Caracol Lab na topbar institucional */
+.cc-i-brand{display:inline-flex;align-items:center;gap:.45rem}
+.cc-i-brand-logo{height:19px;width:auto;vertical-align:middle}
