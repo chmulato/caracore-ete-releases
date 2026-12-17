@@ -174,6 +174,13 @@ body.ete-vitrine-doc {
   overflow-wrap: anywhere;
 }
 
+/* Code solto fora de .vitrine-prose (comandos de linha em paragrafos com
+   estilo inline) estourava a pagina no telemovel. A regra vale para todo
+   code inline das vitrines e nao mexe em fonte, fundo, nav ou tabelas. */
+code {
+  overflow-wrap: anywhere;
+}
+
 /* Piso de largura para tabela rolavel: sem isto a tabela se esmaga em vez de
    rolar dentro do wrapper. Vale so para as tabelas que estao em wrapper. */
 .vitrine-prose .table-responsive table {
