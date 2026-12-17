@@ -1,7 +1,7 @@
 /*
- * Casca da PWA: registra o Service Worker, acorda o worker do motor, liga as três
- * telas e guarda o histórico no IndexedDB. Nenhuma conta aqui faz cálculo — tudo o que
- * sai de números vem do `etecore` rodando dentro do Pyodide.
+ * Casca da PWA: registra o Service Worker, acorda o worker do motor, liga as três telas,
+ * conduz o roteiro de estudo e guarda o histórico no IndexedDB. Nenhuma conta aqui faz
+ * cálculo: tudo o que sai de números vem do `etecore` rodando dentro do Pyodide.
  */
 
 (function () {
@@ -10,7 +10,6 @@
   var DB_NOME = "minerador40";
   var DB_VERSAO = 1;
   var DB_LOJA = "historico";
-  var versao_pacote = "";
 
   var $ = function (id) {
     return document.getElementById(id);
@@ -144,7 +143,6 @@
     if (m.tipo === "pronto") {
       chip($("estado-motor"), "motor: pronto (" + m.arquivos + " arquivos, Pyodide " + m.versao_pyodide + ")", "ok");
       barra(100);
-      versao_pacote = "Pyodide " + m.versao_pyodide + " · Python " + m.versao_python;
       habilitar(true);
       conferirSaude();
       return;
@@ -263,11 +261,15 @@
       return;
     }
     var c = resp.corpo;
+    // Guardado para o roteiro levar o pH achado para a aba de Dosagem sem reprisar o número à mão.
+    if (typeof c.ph_otimo === "number") {
+      ultimo_ph = c.ph_otimo;
+    }
     var grade = document.createElement("div");
     grade.className = "m40-grade";
     grade.appendChild(cartao("viabilidade", c.viabilidade));
     grade.appendChild(cartao("pH ótimo", valor_formatado(c.ph_otimo)));
-    grade.appendChild(cartao("pureza %", valor_formatado(c.pureza_percent)));
+    grade.appendChild(cartao("pureza %", valor_formatado(c.pureza_obtida)));
     grade.appendChild(cartao("separação Δ", valor_formatado(c.diferenca_maxima)));
     alvo.appendChild(grade);
     if (c.mensagem) {
@@ -290,9 +292,9 @@
             "<tr><td>" +
             valor_formatado(pt.ph) +
             "</td><td>" +
-            valor_formatado(pt.precipitado_alvo_percent) +
+            valor_formatado(pt.eficiencia_alvo) +
             "</td><td>" +
-            valor_formatado(pt.precipitado_contaminante_percent) +
+            valor_formatado(pt.eficiencia_contaminante) +
             "</td></tr>"
           );
         })
@@ -317,7 +319,7 @@
     var c = resp.corpo;
     var grade = document.createElement("div");
     grade.className = "m40-grade";
-    ["massa_naoh_kg", "massa_cal_kg", "moles_oh_neutralizacao", "moles_oh_precipitacao"].forEach(function (k) {
+    ["massa_naoh_kg", "massa_cal_kg", "moles_oh_necessarias", "moles_oh_neutralizacao", "moles_oh_precipitacao"].forEach(function (k) {
       if (c[k] !== undefined) {
         grade.appendChild(cartao(k.replace(/_/g, " "), valor_formatado(c[k])));
       }
@@ -342,7 +344,7 @@
     grade.className = "m40-grade";
     grade.appendChild(cartao("viabilidade", c.viabilidade));
     grade.appendChild(cartao("estágios", valor_formatado(c.numero_estagios_otimo)));
-    grade.appendChild(cartao("pureza final %", valor_formatado(c.pureza_final_percent)));
+    grade.appendChild(cartao("pureza final %", valor_formatado(c.pureza_atingida)));
     grade.appendChild(cartao("NaOH kg", valor_formatado(c.consumo_naoh_kg)));
     alvo.appendChild(grade);
     var est = c.configuracao_otima || [];
@@ -350,7 +352,7 @@
       var tab = document.createElement("table");
       tab.className = "m40-tabela";
       tab.innerHTML =
-        "<tr><th>#</th><th>pH</th><th>captura %</th></tr>" +
+        "<tr><th>#</th><th>pH</th><th>metal alvo</th></tr>" +
         est
           .map(function (e, i) {
             return (
@@ -359,7 +361,7 @@
               "</td><td>" +
               valor_formatado(e.ph) +
               "</td><td>" +
-              valor_formatado(e.captura_percent) +
+              valor_formatado(e.metal_alvo) +
               "</td></tr>"
             );
           })
@@ -382,6 +384,7 @@
       quem.disabled = false;
       desenhador(alvo, resp);
       if (resp.ok) {
+        marcar_passo(PASSO_DA_OPERACAO[op]);
         guardarRegistro({
           ts: Date.now(),
           op: op,
@@ -447,7 +450,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("nav.m40-abas button"), function (b) {
       b.setAttribute("aria-selected", String(b.getAttribute("data-painel") === painel));
     });
-    ["ph-otimo", "dosagem", "cascata", "historico"].forEach(function (nome) {
+    ["roteiro", "ph-otimo", "dosagem", "cascata", "historico"].forEach(function (nome) {
       var el = $("painel-" + nome);
       if (el) {
         el.hidden = nome !== painel;
@@ -455,6 +458,9 @@
     });
     if (painel === "historico") {
       mostrarHistorico();
+      if (passos_feitos() > 0) {
+        marcar_passo(5);
+      }
     }
   }
 
@@ -468,6 +474,120 @@
     }
   }
 
+  /* ------------------------------------------------------------- roteiro de estudo */
+  // O placar só acende pelo que aconteceu de verdade: um passo é marcado quando o cálculo
+  // correspondente devolveu `ok` (ou quando o par foi escolhido), não quando o texto foi lido.
+  var feitos = {};
+  var ultimo_ph = null;
+  var PASSO_DA_OPERACAO = { ph_otimo: 2, dosagem: 3, otimizar: 4 };
+
+  function passos_feitos() {
+    return Object.keys(feitos).length;
+  }
+
+  function marcar_passo(n) {
+    var chave = String(n);
+    if (!n || feitos[chave]) {
+      return;
+    }
+    feitos[chave] = true;
+    var li = document.querySelector('.m40-passo[data-passo="' + chave + '"]');
+    if (li) {
+      li.setAttribute("data-feito", "true");
+    }
+    var placar = $("roteiro-placar");
+    if (placar) {
+      chip(placar, passos_feitos() + " de 5 passos feitos", passos_feitos() === 5 ? "ok" : null);
+    }
+  }
+
+  function aviso(texto) {
+    var el = $("roteiro-aviso");
+    if (!el) {
+      return;
+    }
+    el.hidden = false;
+    chip(el, texto, "alerta");
+    setTimeout(function () {
+      el.hidden = true;
+    }, 5000);
+  }
+
+  function escolher_par(b) {
+    $("in-alvo").value = b.getAttribute("data-alvo");
+    $("in-cont").value = b.getAttribute("data-cont");
+    Array.prototype.forEach.call(document.querySelectorAll("button.m40-par"), function (o) {
+      o.setAttribute("aria-pressed", String(o === b));
+    });
+    marcar_passo(1);
+  }
+
+  function disparar(botao) {
+    var b = $(botao);
+    if (b.disabled) {
+      aviso("o motor ainda está carregando — tente de novo em instantes");
+      return false;
+    }
+    b.click();
+    return true;
+  }
+
+  function mistura_do_par() {
+    var alvo = $("in-alvo").value.trim().toUpperCase() || "Nd";
+    var cont = $("in-cont").value.trim().toUpperCase() || "Mg";
+    return alvo + "=0.02, " + cont + "=0.005";
+  }
+
+  function ligar_roteiro() {
+    Array.prototype.forEach.call(document.querySelectorAll("button.m40-par"), function (b) {
+      b.addEventListener("click", function () {
+        escolher_par(b);
+      });
+    });
+    $("btn-passo-ph").addEventListener("click", function () {
+      ir_para("ph-otimo");
+      if (!disparar("btn-ph")) {
+        ir_para("roteiro");
+      }
+    });
+    $("btn-ver-ph").addEventListener("click", function () {
+      ir_para("ph-otimo");
+    });
+    $("btn-passo-dos").addEventListener("click", function () {
+      if (ultimo_ph !== null) {
+        // O varredor anda de 0,1 em 0,1: arredondar devolve o degrau real e limpa o lixo binário
+        // que senão apareceria no campo, no histórico e na conversa com o aluno.
+        $("in-ph1").value = Math.round(ultimo_ph * 10) / 10;
+      }
+      // Sem composição no campo, a dosagem só neutraliza e o aluno nunca vê a parcela de precipitação.
+      if (!$("in-comp-dos").value.trim()) {
+        $("in-comp-dos").value = mistura_do_par();
+      }
+      var ph0 = parseFloat($("in-ph0").value);
+      if (!isNaN(ph0) && parseFloat($("in-ph1").value) <= ph0) {
+        // Dosagem calcula subida com base; descida pede ácido. Ficar no roteiro é o que mantém
+        // o aviso legível -- no painel da Dosagem o chip mora numa aba oculta.
+        aviso("a Dosagem só sobe o pH: baixe o pH inicial para a sua polpa ou escolha um pH alvo maior");
+        return;
+      }
+      ir_para("dosagem");
+      if (!disparar("btn-dos")) {
+        ir_para("roteiro");
+      }
+    });
+    $("btn-passo-cas").addEventListener("click", function () {
+      $("in-alvo-cas").value = $("in-alvo").value.trim().toUpperCase() || "Nd";
+      $("in-comp-cas").value = mistura_do_par();
+      ir_para("cascata");
+      if (!disparar("btn-cas")) {
+        ir_para("roteiro");
+      }
+    });
+    $("btn-ver-hist").addEventListener("click", function () {
+      ir_para("historico");
+    });
+  }
+
   /* ------------------------------------------------------------- servidor × local */
   function conferirSaude() {
     pedir("health", {}).then(function (resp) {
@@ -477,7 +597,16 @@
       }
       var c = resp.corpo;
       chip($("estado-nucleo"), "núcleo: " + c.metais + " metais", "ok");
-      $("rodape-versao").textContent = "versão do pacote: " + (versao_pacote || "?");
+      // O roteiro cita a tabela real do pacote: contar no núcleo é o que impede o texto
+      // didático de envelhecer quando um metal ou um perfil entra no `etecore`.
+      var metais = $("roteiro-metais");
+      if (metais) {
+        metais.textContent = c.metais;
+      }
+      var perfis = $("roteiro-perfis");
+      if (perfis && c.perfis && c.perfis.length) {
+        perfis.textContent = c.perfis.join(", ");
+      }
       comparar_com_servidor(c);
     });
   }
@@ -511,15 +640,21 @@
   }
 
   /* ------------------------------------------------------------------------ boot */
+  var revisao_lote = "";
+  var versao_base = ($("rodape-versao") || {}).textContent || "";
+
+  // O número do produto nasce estático no HTML; o lote assinado só o Service Worker conhece.
+  // Sem lote, a linha fica só com o número — nunca com um travessão no lugar do que já é sabido.
+  function pinta_versao() {
+    var el = $("rodape-versao");
+    if (el) {
+      el.textContent = versao_base + (revisao_lote ? " · lote " + revisao_lote : "");
+    }
+  }
+
   function pintar_rede() {
     var ligado = navigator.onLine;
     chip($("estado-rede"), ligado ? "rede: on-line" : "rede: fora de linha", ligado ? "ok" : "ruim");
-    $("anuncio").setAttribute("data-sem-rede", String(!ligado));
-    if (!ligado && !$("anuncio").dataset.aviso) {
-      $("anuncio").dataset.aviso = "1";
-      $("anuncio").textContent =
-        "Sem rede: o anúncio não carrega, mas todos os cálculos continuam funcionando neste aparelho.";
-    }
   }
 
   window.addEventListener("online", pintar_rede);
@@ -533,6 +668,10 @@
       var el = $("estado-cache");
       if (!m || m.tipo !== "estado") {
         return;
+      }
+      if (m.revisao && m.revisao !== revisao_lote) {
+        revisao_lote = m.revisao;
+        pinta_versao();
       }
       if (typeof m.guardados !== "number" || typeof m.total !== "number" || !m.faltando) {
         chip(el, "cache: " + (m.revisao || "?") + " (sem contagem)", "alerta",
@@ -595,6 +734,7 @@
     });
 
   ligar_botoes();
+  ligar_roteiro();
   pintar_rede();
   ir_para((location.hash || "#ph-otimo").slice(1));
   // Os botões só acendem quando o worker avisa "pronto": um pedido antes do boot

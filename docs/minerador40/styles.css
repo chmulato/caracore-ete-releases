@@ -1,25 +1,36 @@
 /*
- * Identidade do Minerador 4.0 na PWA: fundo preto, listras e detalhes dourados.
- * Mesma paleta do `minerador_40/css/minerador.css` do desktop, em versão mínima —
- * a PWA não importa o CSS do desktop de propósito (ele traz a UI inteira de 83 KB).
+ * Identidade do Minerador 4.0 na PWA: mesma paleta e mesmos componentes do legado em
+ * Python (`minerador_40/static/css/design-system.css`), em versão mínima — a PWA não
+ * importa o CSS do desktop de propósito (ele traz a UI inteira de 83 KB).
+ *
+ * Os valores abaixo são cópia fiel do bloco `:root` do legado. Mudar um token aqui sem
+ * mudar no design-system é divergência de identidade, e a guarda estática
+ * (`tests/test_pwa_estatica.py`) pega.
  */
 
 :root {
-  --preto: #000000;
-  --preto-caixa: #0b0b0d;
-  --ouro: #d4af37;
-  --ouro-suave: rgba(212, 175, 55, 0.16);
-  --ouro-listra: repeating-linear-gradient(
-    135deg,
-    rgba(212, 175, 55, 0.16) 0 2px,
-    transparent 2px 12px
-  );
-  --branco: #f5f5f5;
-  --cinza: #9a9a9a;
-  --erro: #ff6b6b;
-  --ok: #7bd88f;
-  --ambar: #f2b544;
-  --raio: 14px;
+  --fundo: #0a0c0e;
+  --painel: #13171c;
+  --elevado: #1a1f26;
+  --ouro: #d4a012;
+  --ouro-suave: #f5c674;
+  --texto: #e6edf3;
+  --texto-fraco: #8b949e;
+  --borda: #2d333b;
+  --borda-hover: #4b5565;
+  --ok: #2ea043;
+  --ambar: #f59e0b;
+  --erro: #f85149;
+  --info: #06b6d4;
+  --raio: 10px;
+  --raio-sm: 6px;
+  --sombra: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 14px rgba(0, 0, 0, 0.25);
+  --mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+  --base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ouro-nevoa: rgba(212, 160, 18, 0.2);
+  --ok-nevoa: rgba(46, 160, 67, 0.18);
+  --ambar-nevoa: rgba(245, 158, 11, 0.18);
+  --erro-nevoa: rgba(248, 81, 73, 0.18);
 }
 
 * {
@@ -33,9 +44,9 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--preto) var(--ouro-listra);
-  color: var(--branco);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.5 var(--base);
   padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -43,9 +54,9 @@ header.m40-topeira {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--ouro-suave);
-  background: linear-gradient(180deg, #000 0%, #07070a 100%);
+  padding: 12px 16px 14px;
+  border-bottom: 1px solid var(--borda);
+  background: var(--fundo);
 }
 
 .m40-logo {
@@ -56,15 +67,16 @@ header.m40-topeira {
 
 .m40-titulo {
   margin: 0;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  color: var(--ouro);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--texto);
 }
 
 .m40-subtitulo {
   margin: 0;
-  font-size: 0.78rem;
-  color: var(--cinza);
+  font-size: 0.85rem;
+  color: var(--texto-fraco);
 }
 
 main {
@@ -80,37 +92,42 @@ main {
   align-items: center;
   margin: 0 0 14px;
   font-size: 0.8rem;
-  color: var(--cinza);
+  color: var(--texto-fraco);
 }
 
 .m40-chip {
-  border: 1px solid var(--ouro-suave);
+  border: 0;
   border-radius: 999px;
   padding: 3px 10px;
-  background: var(--preto-caixa);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--texto-fraco);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   white-space: nowrap;
 }
 
 .m40-chip[data-estado="ok"] {
   color: var(--ok);
-  border-color: rgba(123, 216, 143, 0.4);
+  background: var(--ok-nevoa);
 }
 
 .m40-chip[data-estado="ruim"] {
   color: var(--erro);
-  border-color: rgba(255, 107, 107, 0.45);
+  background: var(--erro-nevoa);
 }
 
 /* Pacote incompleto não é erro nem sucesso: é atenção, com o nome do que falta no `title`. */
 .m40-chip[data-estado="alerta"] {
   color: var(--ambar);
-  border-color: rgba(242, 181, 68, 0.5);
+  background: var(--ambar-nevoa);
 }
 
 .m40-progresso {
   height: 4px;
   border-radius: 999px;
-  background: #141416;
+  background: var(--elevado);
   overflow: hidden;
   margin: 0 0 14px;
 }
@@ -119,7 +136,7 @@ main {
   display: block;
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, var(--ouro), #f2d98a);
+  background: linear-gradient(90deg, var(--ouro), var(--ouro-suave));
   transition: width 0.25s ease;
 }
 
@@ -128,32 +145,49 @@ nav.m40-abas {
   gap: 6px;
   margin: 0 0 14px;
   overflow-x: auto;
+  /*
+   * Fixa o topo da área rolável: o roteiro manda o aluno ir e voltar entre painéis no meio de
+   * uma curva de 40 linhas, e sem isto cada volta custava rolar até o cabeçalho no telemóvel.
+   */
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--fundo);
 }
 
 nav.m40-abas button {
   flex: 1 0 auto;
-  background: var(--preto-caixa);
-  color: var(--cinza);
-  border: 1px solid var(--ouro-suave);
+  background: var(--elevado);
+  color: var(--texto-fraco);
+  border: 1px solid var(--borda);
   border-radius: var(--raio);
   padding: 10px 12px;
   font: inherit;
   font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+nav.m40-abas button:hover {
+  border-color: var(--borda-hover);
+  color: var(--texto);
 }
 
 nav.m40-abas button[aria-selected="true"] {
-  color: #000;
+  color: var(--fundo);
   background: var(--ouro);
   border-color: var(--ouro);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 section.m40-painel {
-  background: var(--preto-caixa);
-  border: 1px solid var(--ouro-suave);
+  background: var(--painel);
+  border: 1px solid var(--borda);
   border-radius: var(--raio);
-  padding: 14px;
+  padding: 16px;
   margin: 0 0 14px;
+  box-shadow: var(--sombra);
 }
 
 section.m40-painel[hidden] {
@@ -162,14 +196,16 @@ section.m40-painel[hidden] {
 
 .m40-painel h2 {
   margin: 0 0 4px;
-  font-size: 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--ouro);
 }
 
 .m40-painel p.m40-dica {
   margin: 0 0 12px;
   font-size: 0.8rem;
-  color: var(--cinza);
+  color: var(--texto-fraco);
 }
 
 .m40-campos {
@@ -180,28 +216,32 @@ section.m40-painel[hidden] {
 
 .m40-campo label {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--cinza);
+  letter-spacing: 0.06em;
+  color: var(--texto-fraco);
   margin-bottom: 3px;
 }
 
 .m40-campo input,
 .m40-campo select {
   width: 100%;
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid var(--ouro-suave);
-  background: #000;
-  color: var(--branco);
+  padding: 9px 12px;
+  border-radius: var(--raio-sm);
+  border: 1px solid var(--borda);
+  background: var(--elevado);
+  color: var(--texto);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .m40-campo input:focus,
 .m40-campo select:focus {
-  outline: 1px solid var(--ouro);
+  outline: none;
+  border-color: var(--ouro);
+  box-shadow: 0 0 0 2px var(--ouro-nevoa);
 }
 
 .m40-acoes {
@@ -213,30 +253,53 @@ section.m40-painel[hidden] {
 
 button.m40-calcular {
   background: var(--ouro);
-  color: #000;
-  border: 0;
-  border-radius: 10px;
-  padding: 11px 18px;
+  color: var(--fundo);
+  border: 1px solid var(--ouro);
+  border-radius: var(--raio-sm);
+  padding: 9px 16px;
   font: inherit;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+button.m40-calcular:hover {
+  background: var(--ouro-suave);
+  border-color: var(--ouro-suave);
 }
 
 button.m40-calcular:disabled {
   opacity: 0.45;
+  cursor: default;
 }
 
 button.m40-secundario {
-  background: transparent;
-  color: var(--ouro);
-  border: 1px solid var(--ouro-suave);
-  border-radius: 10px;
-  padding: 11px 14px;
+  background: var(--elevado);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-sm);
+  padding: 9px 16px;
   font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+button.m40-secundario:hover {
+  border-color: var(--borda-hover);
+  background: var(--painel);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 2px;
 }
 
 .m40-resultado {
   margin-top: 14px;
-  border-top: 1px dashed var(--ouro-suave);
+  border-top: 1px solid var(--borda);
   padding-top: 12px;
   font-size: 0.9rem;
 }
@@ -248,29 +311,52 @@ button.m40-secundario {
 .m40-grade {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 8px;
+  gap: 10px;
   margin: 0 0 10px;
 }
 
+/*
+ * Espelha o `.ds-kpi` do legado: filete de 4 px na cor do estado, rótulo em caixa alta
+ * e o número em monoespaçada para as casas decimais alinharem entre cartões.
+ */
 .m40-num {
-  background: #050506;
-  border: 1px solid var(--ouro-suave);
-  border-radius: 10px;
-  padding: 8px 10px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--ouro);
+  border-radius: var(--raio);
+  padding: 14px 16px;
+  box-shadow: var(--sombra);
+  font-size: 1rem;
+}
+
+.m40-num[data-estado="ok"] {
+  border-left-color: var(--ok);
+}
+
+.m40-num[data-estado="alerta"] {
+  border-left-color: var(--ambar);
+}
+
+.m40-num[data-estado="ruim"] {
+  border-left-color: var(--erro);
 }
 
 .m40-num b {
   display: block;
-  font-size: 1.05rem;
-  color: var(--ouro);
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin-top: 4px;
+  color: var(--texto);
   word-break: break-word;
 }
 
 .m40-num span {
-  font-size: 0.7rem;
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--cinza);
+  letter-spacing: 0.06em;
+  color: var(--texto-fraco);
 }
 
 .m40-erro {
@@ -279,20 +365,38 @@ button.m40-secundario {
 }
 
 .m40-erro code {
-  color: var(--ouro);
+  font-family: var(--mono);
+  color: var(--ouro-suave);
 }
 
 table.m40-tabela {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
+}
+
+table.m40-tabela th {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.72rem;
+  color: var(--texto-fraco);
 }
 
 table.m40-tabela th,
 table.m40-tabela td {
   text-align: right;
-  padding: 5px 6px;
-  border-bottom: 1px solid #17171a;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--borda);
+}
+
+table.m40-tabela td {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+table.m40-tabela tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
 }
 
 table.m40-tabela th:first-child,
@@ -312,20 +416,21 @@ ul.m40-historico li {
   justify-content: space-between;
   gap: 10px;
   padding: 7px 0;
-  border-bottom: 1px solid #151517;
+  border-bottom: 1px solid var(--borda);
 }
 
 ul.m40-historico time {
-  color: var(--cinza);
+  font-family: var(--mono);
+  color: var(--texto-fraco);
   flex: 0 0 auto;
 }
 
 footer.m40-rodape {
-  border-top: 1px solid var(--ouro-suave);
+  border-top: 1px solid var(--borda);
   margin-top: 18px;
   padding: 14px 16px 22px;
   text-align: center;
-  color: var(--cinza);
+  color: var(--texto-fraco);
   font-size: 0.76rem;
 }
 
@@ -335,39 +440,133 @@ footer.m40-rodape {
  */
 footer.m40-rodape .m40-marca {
   margin: 8px 0 0;
-  color: var(--branco);
+  color: var(--texto);
 }
 
 footer.m40-rodape a {
   display: inline-block;
   margin-top: 6px;
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: var(--raio-sm);
   color: var(--ouro);
   text-decoration: underline;
 }
 
+footer.m40-rodape a:hover {
+  color: var(--ouro-suave);
+}
+
 /*
- * Slot de anúncio (Google AdSense/AdMob). Sem rede, o <ins> nunca é preenchido: o
- * fallback abaixo mantém o rodapé útil em vez de mostrar um buraco branco.
+ * Chamada de texto solta ficava sem âncora visual; o `.ds-callout` do legado dá o filete.
+ * O tamanho é o herdado (1 rem) de propósito: em 0,78 rem a frase de soberania ficava ilegível
+ * no telemóvel, e o callout do desktop também não encolhe.
  */
-.m40-anuncio {
-  min-height: 60px;
-  margin: 0 auto 12px;
-  max-width: 728px;
-}
-
-.m40-anuncio[data-sem-rede="true"] {
-  border: 1px dashed var(--ouro-suave);
-  border-radius: 10px;
-  padding: 12px;
-  color: var(--cinza);
-}
-
 .m40-aviso-soberania {
   margin: 0 0 14px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--info);
+  border-radius: var(--raio);
+  background: rgba(6, 182, 212, 0.08);
+  color: var(--texto);
+}
+
+/*
+ * Roteiro de estudo. Cartela de painel com filete no lugar do cartão solto: o passo em curso
+ * tem de se reconhecer de longe, e o verde de `data-feito` é o mesmo verde do legado.
+ */
+ol.m40-passos {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+li.m40-passo {
+  background: var(--elevado);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--borda-hover);
+  border-radius: var(--raio);
+  padding: 12px 14px;
+  margin: 0 0 10px;
+}
+
+li.m40-passo[data-feito="true"] {
+  border-left-color: var(--ok);
+}
+
+.m40-passo h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--texto);
+}
+
+.m40-passo-n {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--painel);
+  color: var(--ouro);
+  font-family: var(--mono);
   font-size: 0.78rem;
-  color: var(--cinza);
+}
+
+li.m40-passo[data-feito="true"] .m40-passo-n {
+  border-color: var(--ok);
+  background: var(--ok-nevoa);
+  color: var(--ok);
+}
+
+.m40-passo p {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: var(--texto);
+}
+
+.m40-passo strong {
+  color: var(--ouro-suave);
+}
+
+.m40-passo code,
+.m40-aviso-soberania code {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--ouro-suave);
+  word-break: break-word;
+}
+
+.m40-passo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Os pares de elementos são escolhas, não texto: pill com o mesmo par de tokens dos botões. */
+button.m40-par {
+  background: var(--painel);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+button.m40-par:hover,
+button.m40-par[aria-pressed="true"] {
+  border-color: var(--ouro);
+  color: var(--ouro);
 }
 
 /*
@@ -378,6 +577,7 @@ footer.m40-rodape a {
 nav.m40-abas button,
 button.m40-calcular,
 button.m40-secundario,
+button.m40-par,
 .m40-campo input,
 .m40-campo select,
 ul.m40-historico li,

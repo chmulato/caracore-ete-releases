@@ -2,7 +2,7 @@
 // Cada entrada é caminho relativo a /pwa/ -> SHA-256 dos bytes servidos.
 self.M40 = {
  "arquivos": {
-  "boot.js": "75882674097bc0f6c84945a299c24d8a02e746817179f924c5faf2467748c25a",
+  "boot.js": "a1c1dad8bac75b72b09b77c33a872bdd4234439924c7f6bb3fd37db8b1fd876b",
   "engine-worker.js": "e9ca2bfb3821fc789de5e33aa5ef519600b99f2fd862442f5160ca6b5cfef662",
   "engine/etecore/__init__.py": "5914f371eb44e59b36e8df85aeaca1c5dc6dff50f1ca3ec241b59043b21f9788",
   "engine/etecore/cascade.py": "3a5e4ea065245759a76949a592049783b8d1a683e23fa1b9ba8d1b237ee9df14",
@@ -20,12 +20,12 @@ self.M40 = {
   "engine/json_edge.py": "f65706471f8a9baa12352609ee22b1baddfe9be5c4db1e7f69321af0969e9f08",
   "engine/pwa_bridge.py": "eadd507f98c0d5fa7f7cff20b215097c27fda173fdebda7bb1e33f8123aed81b",
   "engine/validators.py": "d4d1ab71e7a70e0906169803b83d9188a88c37a0fb8a6c2b3560ff1d0cf26ff8",
-  "icones/caracol-192.png": "f95afbb9e5997abce360d1e5e910734dc37cc2fd6ca748a26942d7ffb8f51320",
-  "icones/caracol-512.png": "3ecfe9d76bf6913ce687e2558e8d4321ad0d0ed737e18590c31a0aa76cdc7778",
+  "icones/caracol-192.png": "6a384d71bb016738e00a7cbc58dddfef50fa91c26035e8d0e25c9bee252d948f",
+  "icones/caracol-512.png": "2c48a6976f968eef671485021fd08a9ebdc555c89fca1c17539853267197f116",
   "icones/caracol.svg": "19fc9f73d053664c3cef9396e78542ba299852fee28522a9e66a7d292ea6cb70",
-  "index.html": "b991121e07445c07d6b08e61527a3683f064e30ab4a70af08214f2a5affb2f69",
-  "manifest.webmanifest": "12880d6313f412d21e971778ecbfb002b0ba1614a1ccd7bb419acb1e84de25ba",
-  "styles.css": "f3d5585f9cf040fffe1b4c80f9b45accfdb1e4e4f468794c3c89f328d7281be6",
+  "index.html": "fdbe182424f5cb8c3a4b49989e4c63e78a68fe5798326d4b6078f8625e1694b0",
+  "manifest.webmanifest": "866a41ac93b6b2d61e87ca529fed78a833e397ab2b1194a992d7e78203529251",
+  "styles.css": "a29aeb53c94898039e64a06ea8506e92d4d24661d08bb3729cd67f6ed18056da",
   "sw.js": "d8441f50401cd2ab7d8e51a7e411c6a12d6b743dd3f24aa7fb35cc6997169b27",
   "vendor/pyodide/pyodide-lock.json": "f6e6f42f451f42affbbcddb00e8c9a3278dcbf399f57aab9f3f568839a7ff4a6",
   "vendor/pyodide/pyodide.asm.js": "b22e5831eade9ff10e6fe2c811c68688cd91f10154377b4f80debcf5bafa1e56",
@@ -33,7 +33,7 @@ self.M40 = {
   "vendor/pyodide/pyodide.js": "24a458425dcb4ea9836eb5ce26701d18cb769374e2b79247602ba605bf093278",
   "vendor/pyodide/python_stdlib.zip": "71fee17f88a6260ec8c9c7c063533ee59c021fdc88a1ce76247378d3c4a35f4c"
  },
- "cache": "minerador40-pwa-v1-112782f0725d",
+ "cache": "minerador40-pwa-v1-3628d3b5f4b9",
  "pyodide": "0.28.3",
- "revisao": "112782f0725d"
+ "revisao": "3628d3b5f4b9"
 };

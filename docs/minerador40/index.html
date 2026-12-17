@@ -8,7 +8,7 @@
       name="description"
       content="Separação por pH, dosagem de reagente e cascata de refino de terras raras calculadas no próprio aparelho, sem servidor."
     />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0a0c0e" />
     <meta name="author" content="Caracol Lab Escola e Aprendizado — Cara Core Informática" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icones/caracol.svg" type="image/svg+xml" />
@@ -49,11 +49,109 @@
       </p>
 
       <nav class="m40-abas" role="tablist">
+        <button type="button" role="tab" data-painel="roteiro" aria-selected="false">Roteiro</button>
         <button type="button" role="tab" data-painel="ph-otimo" aria-selected="true">pH ótimo</button>
         <button type="button" role="tab" data-painel="dosagem" aria-selected="false">Dosagem</button>
         <button type="button" role="tab" data-painel="cascata" aria-selected="false">Cascata</button>
         <button type="button" role="tab" data-painel="historico" aria-selected="false">Histórico</button>
       </nav>
+
+      <section class="m40-painel" id="painel-roteiro" hidden>
+        <h2>Roteiro de estudo</h2>
+        <p class="m40-dica">
+          Cinco passos para aprender na prática com os números reais do motor. Funciona off-line,
+          no celular ou no computador, sem conta e sem enviar nada.
+        </p>
+        <p class="m40-estado">
+          <span class="m40-chip" id="roteiro-placar">0 de 5 passos feitos</span>
+          <span class="m40-chip" id="roteiro-aviso" hidden></span>
+        </p>
+        <ol class="m40-passos">
+          <li class="m40-passo" data-passo="1">
+            <h3><span class="m40-passo-n" aria-hidden="true">1</span>Escolha o que separar de quê</h3>
+            <p>
+              Todo cálculo compara dois metais: o <strong>alvo</strong> é o que você quer recuperar,
+              o <strong>contaminante</strong> é o que estorva. O núcleo traz
+              <span id="roteiro-metais">20</span> metais na tabela de solubilidade. Toque num par para
+              preencher o formulário.
+            </p>
+            <div class="m40-passo-acoes">
+              <button type="button" class="m40-par" data-alvo="Nd" data-cont="Mg">Nd × Mg</button>
+              <button type="button" class="m40-par" data-alvo="Ce" data-cont="Fe">Ce × Fe</button>
+              <button type="button" class="m40-par" data-alvo="La" data-cont="Ca">La × Ca</button>
+              <button type="button" class="m40-par" data-alvo="Nd" data-cont="Pr">Nd × Pr</button>
+            </div>
+          </li>
+          <li class="m40-passo" data-passo="2">
+            <h3><span class="m40-passo-n" aria-hidden="true">2</span>Ache o pH que separa</h3>
+            <p>
+              O varredor sobe o pH degrau por degrau e devolve <strong>viabilidade</strong>,
+              <strong>pH ótimo</strong>, <strong>pureza %</strong> e <strong>separação Δ</strong>. Na
+              tabela embaixo dos cartões, procure o trecho em que o alvo se precipita enquanto o
+              contaminante ainda está dissolvido: é ali que a separação existe. Se aparecer
+              <strong>INVIÁVEL</strong>, não é erro seu — o par Ce × Fe, por exemplo, não separa com
+              hidróxido e separa com oxalato: troque o precipitado e calcule de novo.
+            </p>
+            <div class="m40-passo-acoes">
+              <button type="button" class="m40-calcular" id="btn-passo-ph">Abrir e calcular</button>
+              <button type="button" class="m40-secundario" id="btn-ver-ph">Só olhar os campos</button>
+            </div>
+          </li>
+          <li class="m40-passo" data-passo="3">
+            <h3><span class="m40-passo-n" aria-hidden="true">3</span>Converta o pH em reagente</h3>
+            <p>
+              Dosagem responde à pergunta de custo: quantos quilos de <strong>NaOH</strong> ou de
+              <strong>cal</strong> para levar a polpa do pH inicial até o pH que você achou. Nos
+              cartões, <strong>moles oh neutralizacao</strong> é a acidez da polpa, <strong>moles oh
+              precipitacao</strong> é o metal que sai da solução e <strong>moles oh necessárias</strong>
+              é o total que o motor pede. No exemplo do passo 1 — 1 000 L com Nd 0,02 e Mg 0,005 mol/L
+              subindo de pH 7 a 9,6 — a acidez custa 0,04 mol e o metal, 60: é o metal, não a acidez,
+              que manda no consumo. Se o pH do passo 2 ficar abaixo do <strong>pH inicial</strong>, a
+              Dosagem avisa e não calcula — baixar pH pede ácido, e esta tela só conta base. O pH
+              achado e a mistura escolhida já entram nos campos; se faltar algum, ajuste à mão e calcule
+              de novo.
+            </p>
+            <div class="m40-passo-acoes">
+              <button type="button" class="m40-calcular" id="btn-passo-dos">Usar meu pH e calcular</button>
+            </div>
+          </li>
+          <li class="m40-passo" data-passo="4">
+            <h3><span class="m40-passo-n" aria-hidden="true">4</span>Pergunte quantos estágios bastam</h3>
+            <p>
+              Uma etapa sozinha não limpa tudo. A cascata diz quantos <strong>estágios</strong> a conta
+              pede e devolve a <strong>pureza final</strong>, o <strong>NaOH</strong> gasto e o pH de
+              cada etapa. O que mexe no resultado nesta versão é a
+              <strong>janela de pH</strong> e a <strong>concentração</strong> da mistura: para
+              Nd=0.02, Mg=0.005, com pH máximo 9 a conta pede 2 estágios, e apertando o pH máximo para 7
+              o mesmo par vira INVIÁVEL. Já a meta de pureza não muda a conta — anote isso como limite do
+              modelo, não como erro seu.
+            </p>
+            <div class="m40-passo-acoes">
+              <button type="button" class="m40-calcular" id="btn-passo-cas">Montar minha mistura e calcular</button>
+            </div>
+          </li>
+          <li class="m40-passo" data-passo="5">
+            <h3><span class="m40-passo-n" aria-hidden="true">5</span>Compare duas contas e explique</h3>
+            <p>
+              Cada cálculo fica guardado no <strong>Histórico</strong> deste aparelho. Toque numa linha
+              para reabrir a mesma entrada, mude uma variável só, calcule de novo e escreva com suas
+              palavras o que mudou. Isso é o resultado do estudo.
+            </p>
+            <div class="m40-passo-acoes">
+              <button type="button" class="m40-secundario" id="btn-ver-hist">Abrir o histórico</button>
+            </div>
+          </li>
+        </ol>
+        <p class="m40-aviso-soberania">
+          O motor carrega os perfis de carga
+          <code id="roteiro-perfis">apatita_registro, lodo_ete_urbana, reciclagem_imas_neodimio, catalisador_automotivo, bastnasita_china</code>.
+          No navegador a mistura é descrita à mão, no formato <code>Nd=0.02, Pr=0.005</code> (mol/L):
+          os passos acima montam essa linha para você a partir do par escolhido no passo 1.
+        </p>
+        <p class="m40-dica">
+          Material de estudo e triagem: não é parecer de projeto nem substitui engenharia contratada.
+        </p>
+      </section>
 
       <section class="m40-painel" id="painel-ph-otimo">
         <h2>pH ótimo de separação</h2>
@@ -173,24 +271,9 @@
     </main>
 
     <footer class="m40-rodape">
-      <!--
-        Slot de anúncio. A conta e o data-ad-client entram aqui quando o Dono publicar;
-        em aparelho sem rede o <ins> fica vazio e o fallback abaixo assume o espaço.
-      -->
-      <div class="m40-anuncio" id="anuncio" data-sem-rede="false">
-        <ins
-          class="adsbygoogle"
-          style="display: block"
-          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-          data-ad-slot="0000000000"
-          data-ad-format="auto"
-          data-full-width-responsive="true"
-        ></ins>
-        <noscript>Publique com JavaScript ligado para ver o anúncio.</noscript>
-      </div>
       <p>
         Campo Largo: Minerador 4.0 · cálculo local, sem licença de hardware ·
-        <span id="rodape-versao">versão do pacote: —</span>
+        <span id="rodape-versao">versão 1.2.4</span>
       </p>
       <p class="m40-marca">
         Produto da Caracol Lab Escola e Aprendizado · Suporte técnico: Cara Core Informática · CNPJ 23.969.028/0001-37
