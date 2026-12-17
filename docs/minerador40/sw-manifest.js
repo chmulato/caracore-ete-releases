@@ -2,7 +2,7 @@
 // Cada entrada é caminho relativo a /pwa/ -> SHA-256 dos bytes servidos.
 self.M40 = {
  "arquivos": {
-  "boot.js": "a1c1dad8bac75b72b09b77c33a872bdd4234439924c7f6bb3fd37db8b1fd876b",
+  "boot.js": "ade0189fb39cad56d6f9b99ce18fd6c6795fad623d59eff95aa1eb0c3010a06a",
   "engine-worker.js": "e9ca2bfb3821fc789de5e33aa5ef519600b99f2fd862442f5160ca6b5cfef662",
   "engine/etecore/__init__.py": "5914f371eb44e59b36e8df85aeaca1c5dc6dff50f1ca3ec241b59043b21f9788",
   "engine/etecore/cascade.py": "3a5e4ea065245759a76949a592049783b8d1a683e23fa1b9ba8d1b237ee9df14",
@@ -25,7 +25,7 @@ self.M40 = {
   "icones/caracol.svg": "19fc9f73d053664c3cef9396e78542ba299852fee28522a9e66a7d292ea6cb70",
   "index.html": "fdbe182424f5cb8c3a4b49989e4c63e78a68fe5798326d4b6078f8625e1694b0",
   "manifest.webmanifest": "866a41ac93b6b2d61e87ca529fed78a833e397ab2b1194a992d7e78203529251",
-  "styles.css": "a29aeb53c94898039e64a06ea8506e92d4d24661d08bb3729cd67f6ed18056da",
+  "styles.css": "38bf9a2c49dd5a2c2c48c868d4dbd97e9454f0bb75a02cc4fdaed889935a714a",
   "sw.js": "d8441f50401cd2ab7d8e51a7e411c6a12d6b743dd3f24aa7fb35cc6997169b27",
   "vendor/pyodide/pyodide-lock.json": "f6e6f42f451f42affbbcddb00e8c9a3278dcbf399f57aab9f3f568839a7ff4a6",
   "vendor/pyodide/pyodide.asm.js": "b22e5831eade9ff10e6fe2c811c68688cd91f10154377b4f80debcf5bafa1e56",
@@ -33,7 +33,7 @@ self.M40 = {
   "vendor/pyodide/pyodide.js": "24a458425dcb4ea9836eb5ce26701d18cb769374e2b79247602ba605bf093278",
   "vendor/pyodide/python_stdlib.zip": "71fee17f88a6260ec8c9c7c063533ee59c021fdc88a1ce76247378d3c4a35f4c"
  },
- "cache": "minerador40-pwa-v1-3628d3b5f4b9",
+ "cache": "minerador40-pwa-v1-bf2659886a48",
  "pyodide": "0.28.3",
- "revisao": "3628d3b5f4b9"
+ "revisao": "bf2659886a48"
 };

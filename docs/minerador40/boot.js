@@ -141,7 +141,8 @@
       return;
     }
     if (m.tipo === "pronto") {
-      chip($("estado-motor"), "motor: pronto (" + m.arquivos + " arquivos, Pyodide " + m.versao_pyodide + ")", "ok");
+      chip($("estado-motor"), "motor: pronto", "ok",
+           m.arquivos + " arquivos, Pyodide " + m.versao_pyodide);
       barra(100);
       habilitar(true);
       conferirSaude();

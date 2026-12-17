@@ -105,7 +105,10 @@ main {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  white-space: nowrap;
+  /* Texto de runtime dentro de pílula de uma linha estoura a janela em fonte larga. */
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: center;
 }
 
 .m40-chip[data-estado="ok"] {
