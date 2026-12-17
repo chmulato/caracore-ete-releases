@@ -2,9 +2,9 @@
 
 ## Formato da distribuição
 
-A release inclui um **ficheiro de disco** (`Minerador40-macos-universal.dmg`). Ao montar, verá a pasta **`Minerador40`** com o binário e `_internal/` (modo PyInstaller **onedir**).
+A release inclui um **arquivo de disco** (`Minerador40-macos-universal.dmg`). Ao montar, verá a pasta **`Minerador40`** com o binário e `_internal/` (modo PyInstaller **onedir**).
 
-O nome **macos-universal** segue o ficheiro publicado na release; em geral o binário corresponde à arquitetura do runner de CI (por exemplo arm64 em `macos-latest`), salvo configuração explícita de *fat binary* no projeto.
+O nome **macos-universal** segue o arquivo publicado na release; em geral o binário corresponde à arquitetura do runner de CI (por exemplo arm64 em `macos-latest`), salvo configuração explícita de *fat binary* no projeto.
 
 ## Instalação rápida
 
@@ -20,7 +20,7 @@ Binários gerados em CI **não são assinados** com Apple Developer ID por defei
 - **Definições → Privacidade e segurança** → permitir a execução, ou
 - Clicar com o botão direito no binário → **Abrir** → confirmar.
 
-Se descarregou via browser e aparecer erro de ficheiro isolado:
+Se descarregou via browser e aparecer erro de arquivo isolado:
 
 ```bash
 xattr -cr /caminho/para/Minerador40

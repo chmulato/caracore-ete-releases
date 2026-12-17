@@ -14,7 +14,7 @@ Este guia descreve uma instalação **saudável** no sistema local: pré-requisi
 
 ## Dados da aplicação
 
-- Estado da licença e ficheiros da app: tipicamente `%APPDATA%\Minerador40` (equivalente a `C:\Users\<utilizador>\AppData\Roaming\Minerador40`).
+- Estado da licença e arquivos da app: tipicamente `%APPDATA%\Minerador40` (equivalente a `C:\Users\<utilizador>\AppData\Roaming\Minerador40`).
 - Desinstalar/apagar manualmente essa pasta remove dados locais da app (faça cópia se precisar).
 
 ## Tipos de artefacto
@@ -39,8 +39,8 @@ Na **loja** saem os dois: `Minerador40-windows-x64.exe` (onefile autónomo, deze
 
 ## Integridade
 
-Os ficheiros `checksum.md5` e `checksum.sha256` junto ao `.exe` referem-se ao executável principal. Após extrair um `.zip`, volte a gerar ou verificar checksums no destino se distribuir ficheiros alterados.
+Os arquivos `checksum.md5` e `checksum.sha256` junto ao `.exe` referem-se ao executável principal. Após extrair um `.zip`, volte a gerar ou verificar checksums no destino se distribuir arquivos alterados.
 
 ## Documentação de feedback
 
-Para reportar evolução ou suporte, ver `docs/CANAL_FEEDBACK_LGPD.md` e a secção «Reportar Evolução» na interface (com servidor HTTP local, não abrir o HTML principal via `file://` para rotas completas).
+Para reportar evolução ou suporte, ver `docs/CANAL_FEEDBACK_LGPD.md` e a seção «Reportar Evolução» na interface (com servidor HTTP local, não abrir o HTML principal via `file://` para rotas completas).

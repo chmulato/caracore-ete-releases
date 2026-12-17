@@ -2,7 +2,7 @@
 
 ## Formato da distribuição
 
-O pacote de release é um **ficheiro compactado** (`Minerador40-linux-x86_64.tar.gz`), não um AppImage. Contém a pasta `Minerador40/` gerada pelo PyInstaller em modo **pasta (onedir)** — inclui o binário principal e a subpasta `_internal/` com bibliotecas.
+O pacote de release é um **arquivo compactado** (`Minerador40-linux-x86_64.tar.gz`), não um AppImage. Contém a pasta `Minerador40/` gerada pelo PyInstaller em modo **pasta (onedir)** — inclui o binário principal e a subpasta `_internal/` com bibliotecas.
 
 ## Instalação rápida
 
@@ -31,8 +31,8 @@ O Flask corre em `127.0.0.1` (porta por defeito **5150**). Não é necessário e
 
 ## Dados da aplicação
 
-Ficheiros de estado/licença ficam tipicamente em `~/.local/share/Minerador40` ou equivalente conforme XDG (variável `XDG_DATA_HOME`).
+Arquivos de estado/licença ficam tipicamente em `~/.local/share/Minerador40` ou equivalente conforme XDG (variável `XDG_DATA_HOME`).
 
 ## Integridade
 
-Compare o SHA-256 do `.tar.gz` com o ficheiro `checksums.sha256` da release.
+Compare o SHA-256 do `.tar.gz` com o arquivo `checksums.sha256` da release.

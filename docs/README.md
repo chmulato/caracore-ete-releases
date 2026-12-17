@@ -1,6 +1,6 @@
 # Páginas públicas do portal ETE
 
-Esta pasta (`docs/`) publica o site na vitrine **ete.caracore.com.br**. O conteúdo partilhado com a oficina deve manter-se **idêntico** ao de `caracore-ete/docs` (sincronização por robocopy; ver secção abaixo).
+Esta pasta (`docs/`) publica o site na vitrine **ete.caracore.com.br**. O conteúdo partilhado com a oficina deve manter-se **idêntico** ao de `caracore-ete/docs` (sincronização por robocopy; ver seção abaixo).
 
 ## Foco de negócio
 
@@ -35,7 +35,7 @@ Documentação da esteira na **oficina:** `caracore-ete` → `library/publicacao
 - **Loja:** `caracore-ete-releases/docs` inclui o mesmo conjunto **mais** páginas só da loja (`wiki/`, upgrade, termos, licenças, painéis, `artifacts/`, `loja.css`, etc.).
 - **Sincronizar oficina → loja (PowerShell):**  
   `robocopy D:\dev\caracore-ete\docs D:\dev\caracore-ete-releases\docs /E /IS /IT`  
-  **Não** usar `/MIR` — assim não se apagam ficheiros exclusivos da loja.
+  **Não** usar `/MIR` — assim não se apagam arquivos exclusivos da loja.
 - **Após cada release:** o número em **`docs/artifacts/VERSION`** na loja deve coincidir com **`VERSION`** na raiz da oficina.
 
 ## Imagens

@@ -2,7 +2,7 @@
 
 Distribuição oficial por release (GitHub ou loja **caracore-ete-releases**):
 
-| Plataforma | Ficheiro | Notas |
+| Plataforma | Arquivo | Notas |
 |------------|----------|--------|
 | **Windows (onefile)** | `Minerador40-windows-x64.exe` | Executável único e autónomo (dezenas de MB). Duplo clique. WebView2 pode ser necessário. |
 | **Windows (pasta)** | `Minerador40-windows-x64.zip` | Extrair; correr `Minerador40\Minerador40.exe` **dentro** da pasta (leva `_internal\`). |
@@ -22,7 +22,7 @@ Também são publicados `checksums.sha256`, `checksums.md5` e este guia como ref
 Valide sempre os hashes antes de executar:
 
 ```bash
-# Linux (tar.gz ou qualquer ficheiro)
+# Linux (tar.gz ou qualquer arquivo)
 sha256sum Minerador40-linux-x86_64.tar.gz
 ```
 
@@ -58,7 +58,7 @@ Três caminhos possíveis:
    chmod +x scripts/build_dist_local_unix.sh
    ./scripts/build_dist_local_unix.sh
    ```
-   - Linux: `dist/Minerador40-linux-x86_64.tar.gz` (+ `checksum.md5` / `checksum.sha256` desse ficheiro).
+   - Linux: `dist/Minerador40-linux-x86_64.tar.gz` (+ `checksum.md5` / `checksum.sha256` desse arquivo).
    - macOS: `dist/Minerador40-macos-universal.dmg` (+ checksums).
 
    Em Linux instale dependências GTK/WebKit para a janela nativa (ver [Linux](INSTALACAO_LINUX.md)).
