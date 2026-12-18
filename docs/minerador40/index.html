@@ -43,6 +43,10 @@
 
       <div class="m40-progresso" id="progresso" aria-hidden="true"><i></i></div>
 
+      <!-- Registro vivo do que acontece **neste** aparelho: boot do motor, cache, cálculos e rede.
+           Só local: nada daqui sobe para servidor nenhum, igual ao histórico. -->
+      <div class="m40-vivo" id="log-vivo" role="log" aria-live="polite"></div>
+
       <p class="m40-aviso-soberania">
         Acesso livre, sem cadastro e sem trava de hardware: os mesmos números do desktop,
         calculados aqui dentro. Nada sai deste aparelho.
@@ -66,6 +70,17 @@
           <span class="m40-chip" id="roteiro-placar">0 de 5 passos feitos</span>
           <span class="m40-chip" id="roteiro-aviso" hidden></span>
         </p>
+        <!-- Fio visual dos cinco passos: herda o `role="progressbar"` com `aria-valuenow` da trilha
+             do desktop (`minerador_40/templates/index.html:62-79`), que o corte da PWA não trouxe. -->
+        <div class="m40-trilha" id="roteiro-trilha" role="progressbar"
+             aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"
+             aria-label="Passos do roteiro concluídos">
+          <span class="m40-trilha-ponto" data-passo="1" data-feito="false">1</span>
+          <span class="m40-trilha-ponto" data-passo="2" data-feito="false">2</span>
+          <span class="m40-trilha-ponto" data-passo="3" data-feito="false">3</span>
+          <span class="m40-trilha-ponto" data-passo="4" data-feito="false">4</span>
+          <span class="m40-trilha-ponto" data-passo="5" data-feito="false">5</span>
+        </div>
         <ol class="m40-passos">
           <li class="m40-passo" data-passo="1">
             <h3><span class="m40-passo-n" aria-hidden="true">1</span>Escolha o que separar de quê</h3>
@@ -142,6 +157,42 @@
             </div>
           </li>
         </ol>
+        <details class="m40-ficha">
+          <summary>As contas por trás dos cinco passos</summary>
+          <p>
+            A precipitação é um equilíbrio de solubilidade. O produto de solubilidade do metal com o
+            hidróxido (<code>K<sub>ps</sub></code>) diz quanto metal pode sobrar em solução em cada pH:
+          </p>
+          <p class="m40-ficha-formula">
+            <code>[OH<sup>−</sup>] = 10<sup>pH−14</sup> &nbsp;·&nbsp; K<sub>ps</sub> = [M<sup>n+</sup>] × [OH<sup>−</sup>]<sup>n</sup> &nbsp;·&nbsp; [M<sup>n+</sup>] = K<sub>ps</sub> ÷ [OH<sup>−</sup>]<sup>n</sup></code>
+          </p>
+          <p>
+            O que passa desse limite precipita. Com <code>volume_l</code> e a massa atômica do metal,
+            a eficiência de precipitação de cada um vira porcentagem, e a pureza do precipitado é a
+            fatia do alvo nele:
+          </p>
+          <p class="m40-ficha-formula">
+            <code>eficiência = massa precipitada ÷ massa total × 100 &nbsp;·&nbsp; pureza = massa do alvo ÷ (alvo + contaminante) × 100 &nbsp;·&nbsp; Δ = eficiência do alvo − eficiência do contaminante</code>
+          </p>
+          <p>
+            O <strong>pH ótimo</strong> que a varredura devolve é o que maximiza <strong>Δ</strong>
+            <em>com</em> a pureza mínima já atingida — não o maior Δ sozinho. Por isso um par pode dar
+            Δ grande e ainda assim ser recusado. No oxalato a valência é 3 (<code>M<sub>2</sub>(C<sub>2</sub>O<sub>4</sub>)<sub>3</sub></code>),
+            e é por isso que trocar o precipitado muda a janela inteira.
+          </p>
+          <p>
+            Os <code>K<sub>ps</sub></code>, as valências e as massas atômicas viajam dentro do pacote em
+            <code>etecore/data/metais_solubilidade.json</code>, com digest SHA-256 assinado: nada dessas
+            contas é buscado na rede.
+          </p>
+          <p class="m40-pilulas">
+            <span class="m40-pilula-label">Referências do modelo:</span>
+            <span class="m40-pilula">Sillén &amp; Martell (1964) — constantes de estabilidade</span>
+            <span class="m40-pilula">Henze et al. (2000) — ASM, lodo de ETE</span>
+            <span class="m40-pilula">Pawlowsky (UFPR) — recursos hídricos</span>
+            <span class="m40-pilula">CONAMA 430/2011 — descarte</span>
+          </p>
+        </details>
         <p class="m40-aviso-soberania">
           O motor carrega os perfis de carga
           <code id="roteiro-perfis">apatita_registro, lodo_ete_urbana, reciclagem_imas_neodimio, catalisador_automotivo, bastnasita_china</code>.
@@ -214,6 +265,11 @@
               <option value="cal">cal</option>
             </select>
           </div>
+        </div>
+        <div class="m40-campo m40-campo-desl">
+          <label for="in-ph1-desl">pH alvo — deslize</label>
+          <input id="in-ph1-desl" type="range" min="0" max="14" step="0.1" value="9.5" aria-describedby="out-ph1" />
+          <output class="m40-leitura" id="out-ph1" for="in-ph1-desl">9,5 pH</output>
         </div>
         <div class="m40-campo" style="margin-top: 10px">
           <label for="in-comp-dos">composição (opcional): Nd=0.02, Pr=0.005</label>

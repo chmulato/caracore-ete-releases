@@ -140,7 +140,59 @@ main {
   height: 100%;
   width: 0;
   background: linear-gradient(90deg, var(--ouro), var(--ouro-suave));
+  box-shadow: 0 0 10px var(--ouro-nevoa);
   transition: width 0.25s ease;
+}
+
+/*
+ * Registro vivo do aparelho. O legado trazia um painel de log com hora e cor por nível
+ * (`minerador.css:1693-1698`); aqui a cor vem do mesmo token que pinta os cartões de estado, e o
+ * teto de altura é o que mantém o painel de um pulso só em vez de crescer para sempre.
+ */
+.m40-vivo {
+  max-height: 132px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--painel);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--texto-fraco);
+}
+
+.m40-vivo:empty {
+  display: none;
+}
+
+.m40-vivo-linha {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.m40-vivo-linha time {
+  flex: 0 0 auto;
+  color: var(--texto-fraco);
+  opacity: 0.75;
+}
+
+.m40-vivo-linha[data-estado="ok"] {
+  color: var(--ok);
+  text-shadow: 0 0 10px var(--ok-nevoa);
+}
+
+.m40-vivo-linha[data-estado="alerta"] {
+  color: var(--ambar);
+}
+
+.m40-vivo-linha[data-estado="ruim"] {
+  color: var(--erro);
+  text-shadow: 0 0 10px var(--erro-nevoa);
 }
 
 nav.m40-abas {
@@ -236,7 +288,8 @@ section.m40-painel[hidden] {
   background: var(--elevado);
   color: var(--texto);
   font: inherit;
-  font-size: 0.9rem;
+  /* 1rem, não 0.9rem: abaixo de 16 px o iOS dá zoom no foco e o campo sai da tela do aluno. */
+  font-size: 1rem;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -245,6 +298,38 @@ section.m40-painel[hidden] {
   outline: none;
   border-color: var(--ouro);
   box-shadow: 0 0 0 2px var(--ouro-nevoa);
+}
+
+/*
+ * Deslizador de pH. Herda a lógica do legado (`minerador.css:497-506`, faixa `#2ea043`→`#f59e0b`),
+ * mas com `accent-color` em vez de `::-webkit-slider-thumb` desenhado à mão: o `accent-color`
+ * pinta a trilha e o polegar do sistema, então o alvo continua com 44 px de altura e não precisa
+ * de `padding` para caber. O ciano é o mesmo token da série do contaminante na curva — a leitura
+ * do deslizador e a linha que ele move no gráfico têm a mesma cor.
+ */
+/* O deslize mora fora da grade de campos: é medida contínua, não valor digitado. */
+.m40-campo-desl {
+  margin-top: 12px;
+}
+
+.m40-campo input[type="range"] {
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--info);
+  cursor: pointer;
+}
+
+.m40-leitura {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--info);
+  text-align: right;
 }
 
 .m40-acoes {
@@ -372,6 +457,146 @@ button:focus-visible {
   color: var(--ouro-suave);
 }
 
+/*
+ * Curva de separação desenhada à mão em SVG inline. O legado desenhava a mesma curva com Plotly
+ * (`minerador_40/static/vendor/`, 4,8 MB) sobre um layout escuro comum
+ * (`index.html:2030-2035`: papel `#0a0c0e`, traço `#2d333b`, séries em ciano e âmbar) — aqui o
+ * fundo é o token `--painel` e as séries são as cores de estado da casca, então o gráfico/herda a
+ * identidade sem carregar vendor nenhum. `max-width: 100%` no contêiner é o que impede o
+ * transbordamento horizontal: o `viewBox` é medido em px reais, mas o SVG nunca passa da caixa.
+ */
+.m40-curva {
+  margin: 12px 0 0;
+  max-width: 100%;
+}
+
+.m40-curva svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--painel);
+}
+
+.m40-curva-grade {
+  stroke: var(--borda);
+  stroke-width: 1;
+}
+
+.m40-curva-area {
+  fill: url(#m40-grad-alvo);
+  stroke: none;
+}
+
+/* O degradê da área sob a curva do alvo: o token dourado perde força até virar papel. */
+.m40-curva-alta {
+  stop-color: var(--ouro);
+  stop-opacity: 0.32;
+}
+
+.m40-curva-baixa {
+  stop-color: var(--ouro);
+  stop-opacity: 0;
+}
+
+.m40-curva-alvo {
+  fill: none;
+  stroke: var(--ouro);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.m40-curva-cont {
+  fill: none;
+  stroke: var(--info);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.m40-curva-marca {
+  stroke: var(--ok);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.m40-curva-ponto {
+  fill: var(--ok);
+  stroke: var(--fundo);
+  stroke-width: 2;
+}
+
+.m40-curva-eixo {
+  fill: var(--texto-fraco);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.m40-curva-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  font-size: 0.76rem;
+  color: var(--texto-fraco);
+}
+
+.m40-curva-legenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m40-curva-legenda i {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 0;
+  border-top: 3px solid var(--texto-fraco);
+}
+
+.m40-curva-legenda .m40-leg-alvo i {
+  border-top-color: var(--ouro);
+}
+
+.m40-curva-legenda .m40-leg-cont i {
+  border-top-color: var(--info);
+  border-top-style: dashed;
+}
+
+.m40-curva-legenda .m40-leg-melhor i {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ok);
+}
+
+/* Os 40 pontos da varredura ficam dobrados: a curva já mostra a forma, a tabela mostra o número. */
+.m40-pontos {
+  margin-top: 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-sm);
+  background: var(--elevado);
+}
+
+.m40-pontos > summary {
+  padding: 10px 12px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto-fraco);
+}
+
+.m40-pontos[open] > summary {
+  border-bottom: 1px solid var(--borda);
+  color: var(--texto);
+}
+
 table.m40-tabela {
   width: 100%;
   border-collapse: collapse;
@@ -477,6 +702,63 @@ footer.m40-rodape a:hover {
  * Roteiro de estudo. Cartela de painel com filete no lugar do cartão solto: o passo em curso
  * tem de se reconhecer de longe, e o verde de `data-feito` é o mesmo verde do legado.
  */
+.m40-trilha {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 16px;
+  padding: 4px 0;
+}
+
+/* O trilho é o fio de fundo; o preenchimento cresce por cima conforme os passos ficam feitos. */
+.m40-trilha::before,
+.m40-trilha::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  height: 2px;
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+
+.m40-trilha::before {
+  right: 12px;
+  background: var(--borda);
+}
+
+.m40-trilha::after {
+  width: calc((100% - 24px) * var(--m40-trilha, 0));
+  background: linear-gradient(90deg, var(--ok), var(--info));
+  transition: width 0.3s ease;
+}
+
+.m40-trilha-ponto {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--painel);
+  color: var(--texto-fraco);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.m40-trilha-ponto[data-feito="true"] {
+  border-color: var(--ok);
+  background: var(--ok-nevoa);
+  color: var(--ok);
+  box-shadow: 0 0 10px var(--ok-nevoa);
+}
+
 ol.m40-passos {
   list-style: none;
   margin: 0 0 14px;
@@ -544,6 +826,81 @@ li.m40-passo[data-feito="true"] .m40-passo-n {
   font-size: 0.82rem;
   color: var(--ouro-suave);
   word-break: break-word;
+}
+
+/*
+ * Ficha técnica do roteiro. O legado mantinha as fórmulas e as fontes num painel de
+ * «biblioteca» (`index.html:1160-1180`) que a casca não trouxe; aqui elas ficam dobradas
+ * dentro do próprio roteiro, sem sair do arquivo assinado e sem rede para citá-las.
+ */
+.m40-ficha {
+  margin: 0 0 14px;
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--ouro);
+  border-radius: var(--raio);
+  background: var(--painel);
+}
+
+.m40-ficha > summary {
+  padding: 12px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ouro);
+}
+
+.m40-ficha[open] > summary {
+  border-bottom: 1px solid var(--borda);
+}
+
+.m40-ficha p {
+  margin: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--texto);
+}
+
+.m40-ficha code {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ouro-suave);
+  word-break: break-word;
+}
+
+.m40-ficha-formula {
+  padding: 10px 12px;
+  border-radius: var(--raio-sm);
+  background: var(--elevado);
+  overflow-wrap: break-word;
+}
+
+/*
+ * Pílulas de referência, no par de tokens do `.ds-chip` do legado (`design-system.css:484-497`,
+ * fundo `rgba(212,160,18,.1)` → `--ouro-nevoa` aqui).
+ */
+.m40-pilulas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.m40-pilula-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-fraco);
+}
+
+.m40-pilula {
+  padding: 3px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--ouro-nevoa);
+  color: var(--ouro-suave);
+  font-size: 0.74rem;
+  font-weight: 600;
+  overflow-wrap: break-word;
 }
 
 .m40-passo-acoes {
@@ -630,5 +987,6 @@ footer.m40-rodape a {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
   }
 }

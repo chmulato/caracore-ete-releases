@@ -36,6 +36,56 @@
     }
   }
 
+  /* ---------------------------------------------------------------- registro vivo */
+  // Só o que acontece **neste** aparelho: boot do motor, cache, conta e rede. O legado lia o
+  // registro do servidor (`minerador_40/templates/index.html:692-701`, rota de auditoria) e esse
+  // fio é o que a casca proibiu; o teto de linhas é o que mantém o painel de um pulso só em vez de
+  // crescer para sempre, como o `max-height` do legado.
+  var LOG_TETO = 40;
+  var ultima_linha = "";
+
+  function registrar_log(texto, estado) {
+    var el = $("log-vivo");
+    if (!el || texto === ultima_linha) {
+      return;
+    }
+    ultima_linha = texto;
+    var linha = document.createElement("p");
+    linha.className = "m40-vivo-linha";
+    if (estado) {
+      linha.setAttribute("data-estado", estado);
+    }
+    var hora = document.createElement("time");
+    hora.dateTime = new Date().toISOString();
+    hora.textContent = new Date().toLocaleTimeString("pt-BR", { hour12: false });
+    linha.appendChild(hora);
+    var msg = document.createElement("span");
+    msg.textContent = texto;
+    linha.appendChild(msg);
+    el.appendChild(linha);
+    while (el.childElementCount > LOG_TETO) {
+      el.removeChild(el.firstElementChild);
+    }
+    el.scrollTop = el.scrollHeight;
+  }
+
+  /* ------------------------------------------------------------- trilha do roteiro */
+  // Herda a trilha do desktop (`minerador_40/templates/index.html:62-79` + `renderTrail()`
+  // `:1577-1590`): os cinco pontos acendem na mesma ordem em que os cartões `data-feito` acendem,
+  // e o `aria-valuenow` é o que um leitor de tela anuncia.
+  function pintar_trilha() {
+    var el = $("roteiro-trilha");
+    if (!el) {
+      return;
+    }
+    var n = passos_feitos();
+    el.setAttribute("aria-valuenow", String(n));
+    el.style.setProperty("--m40-trilha", String(n / 5));
+    Array.prototype.forEach.call(document.querySelectorAll(".m40-trilha-ponto"), function (p) {
+      p.setAttribute("data-feito", String(!!feitos[String(p.getAttribute("data-passo"))]));
+    });
+  }
+
   /* ------------------------------------------------------------------ IndexedDB */
   var db = null;
 
@@ -138,6 +188,7 @@
     if (m.tipo === "progresso") {
       chip($("estado-motor"), "motor: " + m.etapa);
       barra(m.pct);
+      registrar_log("motor: " + m.etapa);
       return;
     }
     if (m.tipo === "pronto") {
@@ -145,11 +196,13 @@
            m.arquivos + " arquivos, Pyodide " + m.versao_pyodide);
       barra(100);
       habilitar(true);
+      registrar_log("motor pronto: " + m.arquivos + " arquivos, Pyodide " + m.versao_pyodide, "ok");
       conferirSaude();
       return;
     }
     if (m.tipo === "erro") {
       chip($("estado-motor"), "motor: falhou", "ruim");
+      registrar_log("motor falhou: " + m.erro, "ruim");
       $("r-ph").innerHTML =
         '<p class="m40-erro">Não consegui carregar o motor: ' + esc(m.erro) + "</p>";
       return;
@@ -163,6 +216,7 @@
 
   worker.onerror = function (ev) {
     chip($("estado-motor"), "motor: erro de thread", "ruim");
+    registrar_log("erro de thread do motor: " + (ev.message || "sem detalhe"), "ruim");
     if (ev.message) {
       console.error("worker:", ev.message);
     }
@@ -217,6 +271,52 @@
         }
         return { simbolo: partes[0].trim().toUpperCase(), concentracao_mol_l: c };
       });
+  }
+
+  /* ------------------------------------------------------- deslizador de pH (Dosagem) */
+  // Herda o controle do legado (`minerador_40/templates/index.html:286-312`, faixa
+  // `minerador.css:497-506`): o deslize e o campo numérico são a mesma medida vista de duas
+  // formas, e a leitura fica em monoespaçada para as casas não pularem a cada degrau de 0,1.
+  function pintar_leitura_ph(v) {
+    var saida = $("out-ph1");
+    if (saida && isFinite(v)) {
+      saida.textContent = numfmt.format(Math.round(v * 10) / 10) + " pH";
+    }
+  }
+
+  function definir_ph1(v) {
+    var campo = $("in-ph1");
+    var desl = $("in-ph1-desl");
+    if (campo) {
+      campo.value = String(v);
+    }
+    if (desl) {
+      desl.value = String(Math.max(0, Math.min(14, Math.round(v * 10) / 10)));
+    }
+    pintar_leitura_ph(v);
+  }
+
+  function ligar_deslizador() {
+    var desl = $("in-ph1-desl");
+    var campo = $("in-ph1");
+    if (!desl || !campo) {
+      return;
+    }
+    desl.addEventListener("input", function () {
+      campo.value = desl.value;
+      pintar_leitura_ph(Number(desl.value));
+    });
+    campo.addEventListener("input", function () {
+      if (campo.value.trim() === "") {
+        return;
+      }
+      var v = Number(campo.value.replace(",", "."));
+      if (isFinite(v)) {
+        desl.value = String(Math.max(0, Math.min(14, v)));
+        pintar_leitura_ph(v);
+      }
+    });
+    definir_ph1(Number(campo.value));
   }
 
   /* -------------------------------------------------------------------- saída */
@@ -279,36 +379,129 @@
       p.textContent = c.mensagem;
       alvo.appendChild(p);
     }
-    var curva = (c.curva_separacao || []).filter(function (pt) {
-      return pt.ph !== null && pt.ph !== undefined;
+    desenhar_curva(alvo, resp);
+  }
+
+  /*
+   * Curva de separação em SVG inline. O legado desenhava a mesma curva com Plotly
+   * (`minerador_40/static/vendor/`, 4,8 MB) e o corte da PWA proibiu vendor pesado — então o
+   * desenho é feito à mão a partir do mesmo `curva_separacao` que alimenta a tabela, nas cores de
+   * estado do design-system (ouro = alvo, ciano = contaminante). O `viewBox` é medido na largura
+   * real da caixa, então o texto sai em proporção 1:1 no primeiro paint; `max-width: 100%` no CSS
+   * é o que impede o transbordamento horizontal em 360 px.
+   *
+   * Declarado: girar o aparelho não redesenha — as proporções ficam as do paint inicial.
+   */
+  function desenhar_curva(alvo, resp) {
+    var c = resp.corpo;
+    var pontos = (c.curva_separacao || []).filter(function (pt) {
+      return typeof pt.ph === "number" && typeof pt.eficiencia_alvo === "number";
     });
-    if (curva.length) {
-      var tab = document.createElement("table");
-      tab.className = "m40-tabela";
-      var thead = "<tr><th>pH</th><th>alvo %</th><th>contaminante %</th></tr>";
-      var linhas = curva
-        .slice(0, 40)
-        .map(function (pt) {
-          return (
-            "<tr><td>" +
-            valor_formatado(pt.ph) +
-            "</td><td>" +
-            valor_formatado(pt.eficiencia_alvo) +
-            "</td><td>" +
-            valor_formatado(pt.eficiencia_contaminante) +
-            "</td></tr>"
-          );
-        })
-        .join("");
-      tab.innerHTML = thead + linhas;
-      alvo.appendChild(tab);
-      if (curva.length > 40) {
-        var nota = document.createElement("p");
-        nota.className = "m40-dica";
-        nota.textContent = "curva completa: " + curva.length + " pontos (40 mostrados).";
-        alvo.appendChild(nota);
-      }
+    if (!pontos.length) {
+      return;
     }
+    var W = Math.max(280, Math.min(640, alvo.clientWidth || 320));
+    var H = 210;
+    var esq = 36;
+    var topo = 12;
+    var larg = W - esq - 10;
+    var alt = H - topo - 26;
+    var ph0 = pontos[0].ph;
+    var ph1 = pontos[pontos.length - 1].ph;
+    var span = ph1 - ph0 || 1;
+    var px = function (v) {
+      return esq + ((v - ph0) / span) * larg;
+    };
+    var py = function (v) {
+      return topo + alt - (Math.max(0, Math.min(100, v)) / 100) * alt;
+    };
+    var metal_alvo = (($("in-alvo") || {}).value || "alvo").trim().toUpperCase();
+    var metal_cont = (($("in-cont") || {}).value || "contaminante").trim().toUpperCase();
+    var grade = "";
+    [0, 25, 50, 75, 100].forEach(function (v) {
+      var y = py(v);
+      grade +=
+        '<line class="m40-curva-grade" x1="' + esq + '" y1="' + y.toFixed(1) +
+        '" x2="' + (esq + larg) + '" y2="' + y.toFixed(1) + '"/>' +
+        '<text class="m40-curva-eixo" x="' + (esq - 5) + '" y="' + (y + 3).toFixed(1) +
+        '" text-anchor="end">' + v + "%</text>";
+    });
+    var degrau = span > 8 ? 2 : span > 4 ? 1 : 0.5;
+    for (var t = Math.ceil(ph0 / degrau) * degrau; t <= ph1 + 1e-9; t += degrau) {
+      var x = px(t);
+      grade +=
+        '<line class="m40-curva-grade" x1="' + x.toFixed(1) + '" y1="' + topo +
+        '" x2="' + x.toFixed(1) + '" y2="' + (topo + alt) + '"/>' +
+        '<text class="m40-curva-eixo" x="' + x.toFixed(1) + '" y="' + (topo + alt + 14) +
+        '" text-anchor="middle">' + valor_formatado(t) + "</text>";
+    }
+    function trajeto(campo) {
+      return pontos
+        .map(function (pt) {
+          return px(pt.ph).toFixed(1) + "," + py(pt[campo]).toFixed(1);
+        })
+        .join(" ");
+    }
+    var base = py(0).toFixed(1);
+    var area =
+      '<polygon class="m40-curva-area" points="' + px(ph0).toFixed(1) + "," + base +
+      " " + trajeto("eficiencia_alvo") + " " + px(ph1).toFixed(1) + "," + base + '"/>';
+    var marca = "";
+    if (typeof c.ph_otimo === "number" && c.ph_otimo >= ph0 && c.ph_otimo <= ph1) {
+      var melhor = pontos.reduce(function (a, b) {
+        return Math.abs(b.ph - c.ph_otimo) < Math.abs(a.ph - c.ph_otimo) ? b : a;
+      });
+      var xm = px(c.ph_otimo).toFixed(1);
+      marca =
+        '<line class="m40-curva-marca" x1="' + xm + '" y1="' + topo +
+        '" x2="' + xm + '" y2="' + (topo + alt) + '"/>' +
+        '<circle class="m40-curva-ponto" cx="' + xm +
+        '" cy="' + py(melhor.eficiencia_alvo).toFixed(1) + '" r="4"/>';
+    }
+    var fig = document.createElement("div");
+    fig.className = "m40-curva";
+    fig.innerHTML =
+      '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' +
+      esc("Curva de separacao entre " + metal_alvo + " e " + metal_cont + " ao longo do pH") + '">' +
+      '<defs><linearGradient id="m40-grad-alvo" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop class="m40-curva-alta" offset="0"/><stop class="m40-curva-baixa" offset="1"/>' +
+      "</linearGradient></defs>" + grade + area + marca +
+      '<polyline class="m40-curva-alvo" points="' + trajeto("eficiencia_alvo") + '"/>' +
+      '<polyline class="m40-curva-cont" points="' + trajeto("eficiencia_contaminante") + '"/>' +
+      "</svg>" +
+      '<p class="m40-curva-legenda">' +
+      '<span class="m40-leg-alvo"><i></i>' + esc(metal_alvo) + " (alvo) — eficiência %</span>" +
+      '<span class="m40-leg-cont"><i></i>' + esc(metal_cont) + " (contaminante) — eficiência %</span>" +
+      (marca ? '<span class="m40-leg-melhor"><i></i>pH ótimo ' + valor_formatado(c.ph_otimo) + "</span>" : "") +
+      "</p>";
+    alvo.appendChild(fig);
+
+    // Os pontos da varredura ficam dobrados: a curva já mostra a forma, a tabela mostra o número.
+    var pontos_el = document.createElement("details");
+    pontos_el.className = "m40-pontos";
+    var resumo = document.createElement("summary");
+    resumo.textContent = "Os " + pontos.length + " pontos da varredura, número por número";
+    pontos_el.appendChild(resumo);
+    var tab = document.createElement("table");
+    tab.className = "m40-tabela";
+    var thead = "<tr><th>pH</th><th>alvo %</th><th>contaminante %</th></tr>";
+    var linhas = pontos
+      .slice(0, 40)
+      .map(function (pt) {
+        return "<tr><td>" + valor_formatado(pt.ph) + "</td><td>" +
+          valor_formatado(pt.eficiencia_alvo) + "</td><td>" +
+          valor_formatado(pt.eficiencia_contaminante) + "</td></tr>";
+      })
+      .join("");
+    tab.innerHTML = thead + linhas;
+    pontos_el.appendChild(tab);
+    if (pontos.length > 40) {
+      var nota = document.createElement("p");
+      nota.className = "m40-dica";
+      nota.textContent = "curva completa: " + pontos.length + " pontos (40 na tabela).";
+      pontos_el.appendChild(nota);
+    }
+    alvo.appendChild(pontos_el);
   }
 
   function desenhar_dosagem(alvo, resp) {
@@ -381,18 +574,26 @@
   function rodar(quem, op, dados, alvo, desenhador, titulo) {
     quem.disabled = true;
     var inicio = Date.now();
+    registrar_log("calculando: " + titulo);
     pedir(op, dados).then(function (resp) {
       quem.disabled = false;
       desenhador(alvo, resp);
+      var ms = resp.ms || Date.now() - inicio;
       if (resp.ok) {
+        registrar_log(titulo + " concluído em " + ms + " ms", "ok");
         marcar_passo(PASSO_DA_OPERACAO[op]);
         guardarRegistro({
           ts: Date.now(),
           op: op,
           titulo: titulo,
           dados: dados,
-          ms: resp.ms || Date.now() - inicio,
+          ms: ms,
         });
+      } else {
+        registrar_log(
+          titulo + " recusado pelo motor: " + ((resp.corpo || {}).codigo || "sem.codigo"),
+          "ruim"
+        );
       }
     });
   }
@@ -438,6 +639,7 @@
 
     $("btn-limpa-hist").addEventListener("click", function () {
       esvaziarHistorico();
+      registrar_log("histórico apagado neste aparelho", "alerta");
     });
 
     Array.prototype.forEach.call(document.querySelectorAll("nav.m40-abas button"), function (b) {
@@ -500,6 +702,11 @@
     if (placar) {
       chip(placar, passos_feitos() + " de 5 passos feitos", passos_feitos() === 5 ? "ok" : null);
     }
+    pintar_trilha();
+    registrar_log(
+      "roteiro: passo " + n + " de 5 concluído (" + passos_feitos() + "/5)",
+      passos_feitos() === 5 ? "ok" : null
+    );
   }
 
   function aviso(texto) {
@@ -558,7 +765,7 @@
       if (ultimo_ph !== null) {
         // O varredor anda de 0,1 em 0,1: arredondar devolve o degrau real e limpa o lixo binário
         // que senão apareceria no campo, no histórico e na conversa com o aluno.
-        $("in-ph1").value = Math.round(ultimo_ph * 10) / 10;
+        definir_ph1(Math.round(ultimo_ph * 10) / 10);
       }
       // Sem composição no campo, a dosagem só neutraliza e o aluno nunca vê a parcela de precipitação.
       if (!$("in-comp-dos").value.trim()) {
@@ -593,11 +800,17 @@
   function conferirSaude() {
     pedir("health", {}).then(function (resp) {
       if (!resp.ok) {
-        chip($("estado-nucleo"), "núcleo: " + ((resp.corpo || {}).codigo || "indisponível"), "ruim");
+        var codigo = (resp.corpo || {}).codigo || "indisponível";
+        chip($("estado-nucleo"), "núcleo: " + codigo, "ruim");
+        registrar_log("núcleo indisponível: " + codigo, "ruim");
         return;
       }
       var c = resp.corpo;
       chip($("estado-nucleo"), "núcleo: " + c.metais + " metais", "ok");
+      registrar_log(
+        "núcleo: " + c.metais + " metais e " + (c.perfis || []).length + " perfis de carga",
+        "ok"
+      );
       // O roteiro cita a tabela real do pacote: contar no núcleo é o que impede o texto
       // didático de envelhecer quando um metal ou um perfil entra no `etecore`.
       var metais = $("roteiro-metais");
@@ -615,6 +828,7 @@
   function comparar_com_servidor(local) {
     if (!navigator.onLine) {
       chip($("estado-paridade"), "paridade: só local (sem rede)");
+      registrar_log("paridade: só local (sem rede)", "alerta");
       return;
     }
     fetch("../api/health", { cache: "no-store" })
@@ -624,6 +838,7 @@
       .then(function (srv) {
         if (!srv || !srv.digests) {
           chip($("estado-paridade"), "paridade: servidor ausente");
+          registrar_log("paridade: servidor ausente", "alerta");
           return;
         }
         var iguais = Object.keys(local.digests).every(function (k) {
@@ -634,9 +849,14 @@
           iguais ? "paridade: igual ao servidor" : "paridade: dados DIFEREM",
           iguais ? "ok" : "ruim"
         );
+        registrar_log(
+          iguais ? "paridade: mesmos digestos do servidor" : "paridade: dados DIFEREM do servidor",
+          iguais ? "ok" : "ruim"
+        );
       })
       .catch(function () {
         chip($("estado-paridade"), "paridade: servidor inacessível");
+        registrar_log("paridade: servidor inacessível", "alerta");
       });
   }
 
@@ -656,6 +876,7 @@
   function pintar_rede() {
     var ligado = navigator.onLine;
     chip($("estado-rede"), ligado ? "rede: on-line" : "rede: fora de linha", ligado ? "ok" : "ruim");
+    registrar_log(ligado ? "rede: on-line" : "rede: fora de linha", ligado ? "ok" : "ruim");
   }
 
   window.addEventListener("online", pintar_rede);
@@ -673,10 +894,12 @@
       if (m.revisao && m.revisao !== revisao_lote) {
         revisao_lote = m.revisao;
         pinta_versao();
+        registrar_log("lote assinado: " + m.revisao, "ok");
       }
       if (typeof m.guardados !== "number" || typeof m.total !== "number" || !m.faltando) {
         chip(el, "cache: " + (m.revisao || "?") + " (sem contagem)", "alerta",
           "O Service Worker respondeu sem o resultado do pré-cache.");
+        registrar_log("cache: " + (m.revisao || "?") + " sem contagem do pré-cache", "alerta");
         return;
       }
       var falta = m.faltando.length;
@@ -685,8 +908,10 @@
         : m.total + " arquivos conferidos byte a byte antes de entrar no cache.";
       if (falta) {
         chip(el, "cache: " + m.guardados + "/" + m.total + " · faltam " + falta, "alerta", aviso);
+        registrar_log("cache: " + m.guardados + "/" + m.total + " · faltam " + falta, "alerta");
       } else {
         chip(el, "cache: " + m.total + "/" + m.total + " · " + (m.revisao || "?"), "ok", aviso);
+        registrar_log("cache: " + m.total + "/" + m.total + " arquivos conferidos byte a byte", "ok");
       }
     }
 
@@ -721,10 +946,12 @@
       })
       .catch(function (exc) {
         chip($("estado-cache"), "cache: indisponível", "ruim", String(exc && exc.message || exc));
+        registrar_log("cache: indisponível — " + (exc && exc.message || exc), "ruim");
         console.warn("service worker:", exc);
       });
   } else {
     chip($("estado-cache"), "cache: sem SW", "ruim");
+    registrar_log("cache: sem service worker neste navegador", "ruim");
   }
 
   abrirDB()
@@ -732,10 +959,12 @@
     .catch(function (exc) {
       var ul = $("hist");
       ul.textContent = "Histórico indisponível: " + exc.message;
+      registrar_log("histórico indisponível: " + exc.message, "ruim");
     });
 
   ligar_botoes();
   ligar_roteiro();
+  ligar_deslizador();
   pintar_rede();
   ir_para((location.hash || "#ph-otimo").slice(1));
   // Os botões só acendem quando o worker avisa "pronto": um pedido antes do boot
