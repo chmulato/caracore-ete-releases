@@ -400,3 +400,48 @@ body.ete-vitrine-download {
   color: var(--vitrine-blue);
   margin-right: 12px;
 }
+
+/* ── Reserva de anúncio · componente canônico PR/SC ────────────────────────────
+   Cartão estático de monetização futura: sem iframe, sem script de anúncio, com
+   o corredor regional visível no corpo do cartão (não em comentário). Pilha
+   tipográfica explícita (não herda a fonte da página) e opacity 1. */
+.cc-reserva {
+    box-sizing: border-box;
+    max-width: 900px;
+    margin: 1.25rem auto 0;
+    padding: 0.9rem 1.1rem;
+    border: 1px dashed #64748b;
+    border-radius: 10px;
+    background: rgba(100, 116, 139, 0.07);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #334155;
+    opacity: 1;
+}
+.cc-reserva-rotulo {
+    margin: 0 0 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+}
+.cc-reserva-corpo {
+    margin: 0;
+    color: #334155;
+}
+.cc-reserva-link {
+    color: #1d4ed8;
+}
+/* Override escuro: a vitrine (index.html) usa tema escuro (--bg-dark #1a1d21). */
+.ete-portal-index .cc-reserva {
+    background: rgba(226, 232, 240, 0.08);
+    border-color: #94a3b8;
+    color: #e2e8f0;
+}
+.ete-portal-index .cc-reserva-rotulo,
+.ete-portal-index .cc-reserva-corpo {
+    color: #e2e8f0;
+}
+.ete-portal-index .cc-reserva-link {
+    color: #93c5fd;
+}
