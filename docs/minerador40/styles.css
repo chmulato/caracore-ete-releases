@@ -984,6 +984,130 @@ footer.m40-rodape a {
   }
 }
 
+/* ── Cartao de instalacao PWA (mesmo formato do Circuito Ferradura) ───────────
+   Aviso de estado + cartao flutuante no canto inferior direito; os tokens saem
+   da paleta propria da casca (--painel, --borda, --ouro) para nao divergir do
+   bloco :root que o guardador de identidade confere contra o design-system. */
+.m40-pwa-aviso {
+  position: fixed;
+  right: max(0.75rem, env(safe-area-inset-right, 0.75rem));
+  bottom: max(0.75rem, env(safe-area-inset-bottom, 0.75rem));
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.m40-pwa-status,
+.m40-pwa-instalar {
+  pointer-events: auto;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.m40-pwa-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(19, 23, 28, 0.85);
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  box-shadow: var(--sombra);
+  white-space: nowrap;
+}
+
+.m40-pwa-status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ok);
+  flex: 0 0 auto;
+}
+
+.m40-pwa-status--offline::before {
+  background: var(--ambar);
+}
+
+.m40-pwa-instalar {
+  max-width: 17rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--raio);
+  background: var(--painel);
+  color: var(--texto);
+  border: 1px solid var(--ouro-nevoa);
+  box-shadow: var(--sombra);
+}
+
+.m40-pwa-instalar-titulo {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ouro-suave);
+}
+
+.m40-pwa-instalar-texto {
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+  color: var(--texto-fraco);
+}
+
+.m40-pwa-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.m40-pwa-botao {
+  padding: 0.35rem 0.7rem;
+  border: 0;
+  border-radius: var(--raio-sm);
+  background: var(--ouro);
+  color: #1a1a1a;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: var(--base);
+}
+
+.m40-pwa-fechar {
+  background: transparent;
+  color: var(--texto-fraco);
+  padding: 0.2rem 0.45rem;
+}
+
+@media (max-width: 768px) {
+  /* Alvos de toque de 44px, a mesma régua do cartao do Circuito */
+  .m40-pwa-botao,
+  .m40-pwa-fechar {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .m40-pwa-botao {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.875rem;
+  }
+
+  .m40-pwa-fechar {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--borda);
+  }
+}
+
+@media print {
+  .m40-pwa-aviso {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

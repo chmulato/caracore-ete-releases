@@ -954,6 +954,198 @@
     registrar_log("cache: sem service worker neste navegador", "ruim");
   }
 
+  // ── Cartao de instalacao PWA (mesmo padrao do Circuito Ferradura) ──────────
+  // O navegador so oferece o app quando cumpre os criterios dele; sem o evento,
+  // iOS recebe a instrucao manual uma vez. O aviso de estado funciona em
+  // qualquer origem porque nao depende do worker.
+  var pedido_instalacao = null;
+  var caixa_pwa = null;
+  var status_pwa = null;
+  var cartao_pwa = null;
+  var titulo_pwa = null;
+  var texto_pwa = null;
+  var modo_pwa = "";
+
+  function leia_local(chave) {
+    try {
+      return localStorage.getItem(chave);
+    } catch (erro) {
+      return null;
+    }
+  }
+
+  function grave_local(chave, valor) {
+    try {
+      localStorage.setItem(chave, valor);
+    } catch (erro) {
+      /* aba privada ou origem sem armazenamento: segue sem memoria */
+    }
+  }
+
+  function pwa_ja_instalado() {
+    return (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      navigator.standalone === true
+    );
+  }
+
+  function pwa_eh_ios() {
+    return (
+      /iPad|iPhone|iPod/.test(navigator.userAgent || "") ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    );
+  }
+
+  function pintar_pwa() {
+    if (!status_pwa) {
+      return;
+    }
+    if (pwa_ja_instalado() || leia_local("m40_pwa_instalado") === "1") {
+      status_pwa.textContent = "PWA: instalado";
+      status_pwa.classList.remove("m40-pwa-status--offline");
+      return;
+    }
+    status_pwa.textContent = navigator.onLine ? "PWA: online" : "PWA: modo offline local";
+    status_pwa.classList.toggle("m40-pwa-status--offline", !navigator.onLine);
+  }
+
+  function mostrar_cartao_pwa(tipo, cab, corpo) {
+    if (!cartao_pwa) {
+      return;
+    }
+    modo_pwa = tipo;
+    titulo_pwa.textContent = cab;
+    texto_pwa.textContent = corpo;
+    cartao_pwa.hidden = false;
+  }
+
+  function fechar_cartao_pwa() {
+    if (!cartao_pwa) {
+      return;
+    }
+    cartao_pwa.hidden = true;
+    if (modo_pwa === "ios") {
+      grave_local("m40_pwa_dica_ios", "1");
+    }
+  }
+
+  function instalar_pwa() {
+    if (!pedido_instalacao) {
+      return;
+    }
+    pedido_instalacao.prompt();
+    pedido_instalacao.userChoice
+      .then(function (escolha) {
+        pedido_instalacao = null;
+        cartao_pwa.hidden = true;
+        if (escolha && escolha.outcome === "accepted") {
+          grave_local("m40_pwa_instalado", "1");
+          pintar_pwa();
+          registrar_log("instalacao PWA aceita pelo navegador", "ok");
+        }
+      })
+      .catch(function () {
+        cartao_pwa.hidden = true;
+      });
+  }
+
+  function oferecer_pwa() {
+    if (!cartao_pwa || pwa_ja_instalado() || leia_local("m40_pwa_instalado") === "1") {
+      return;
+    }
+    if (pedido_instalacao) {
+      mostrar_cartao_pwa(
+        "prompt",
+        "Instalar o Minerador 4.0",
+        "Abre como aplicativo na tela inicial e continua funcionando sem internet depois do primeiro carregamento."
+      );
+      return;
+    }
+    if (pwa_eh_ios() && leia_local("m40_pwa_dica_ios") !== "1") {
+      mostrar_cartao_pwa(
+        "ios",
+        "Instalar no iPhone ou iPad",
+        "Toque no botao Compartilhar e depois em Adicionar Tela de Inicio."
+      );
+    }
+  }
+
+  function construir_pwa() {
+    if (caixa_pwa || !document.body) {
+      return;
+    }
+
+    caixa_pwa = document.createElement("div");
+    caixa_pwa.className = "m40-pwa-aviso";
+
+    status_pwa = document.createElement("span");
+    status_pwa.className = "m40-pwa-status";
+    status_pwa.id = "m40-pwa-status";
+    status_pwa.setAttribute("role", "status");
+    status_pwa.setAttribute("aria-live", "polite");
+    caixa_pwa.appendChild(status_pwa);
+
+    cartao_pwa = document.createElement("div");
+    cartao_pwa.className = "m40-pwa-instalar";
+    cartao_pwa.hidden = true;
+
+    titulo_pwa = document.createElement("p");
+    titulo_pwa.className = "m40-pwa-instalar-titulo";
+    cartao_pwa.appendChild(titulo_pwa);
+
+    texto_pwa = document.createElement("p");
+    texto_pwa.className = "m40-pwa-instalar-texto";
+    cartao_pwa.appendChild(texto_pwa);
+
+    var acoes = document.createElement("div");
+    acoes.className = "m40-pwa-acoes";
+
+    var botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "m40-pwa-botao";
+    botao.textContent = "Instalar";
+    botao.addEventListener("click", instalar_pwa);
+    acoes.appendChild(botao);
+
+    var fechar = document.createElement("button");
+    fechar.type = "button";
+    fechar.className = "m40-pwa-botao m40-pwa-fechar";
+    fechar.setAttribute("aria-label", "Fechar aviso");
+    fechar.textContent = "x";
+    fechar.addEventListener("click", fechar_cartao_pwa);
+    acoes.appendChild(fechar);
+
+    cartao_pwa.appendChild(acoes);
+    caixa_pwa.appendChild(cartao_pwa);
+    document.body.appendChild(caixa_pwa);
+
+    pintar_pwa();
+    window.addEventListener("online", pintar_pwa);
+    window.addEventListener("offline", pintar_pwa);
+    oferecer_pwa();
+  }
+
+  window.addEventListener("beforeinstallprompt", function (evento) {
+    evento.preventDefault();
+    pedido_instalacao = evento;
+    oferecer_pwa();
+  });
+
+  window.addEventListener("appinstalled", function () {
+    pedido_instalacao = null;
+    grave_local("m40_pwa_instalado", "1");
+    if (cartao_pwa) {
+      cartao_pwa.hidden = true;
+    }
+    pintar_pwa();
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", construir_pwa);
+  } else {
+    construir_pwa();
+  }
+
   abrirDB()
     .then(mostrarHistorico)
     .catch(function (exc) {
