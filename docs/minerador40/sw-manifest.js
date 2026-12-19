@@ -2,7 +2,7 @@
 // Cada entrada é caminho relativo a /pwa/ -> SHA-256 dos bytes servidos.
 self.M40 = {
  "arquivos": {
-  "boot.js": "6ec3b3073a1e790fcdacc68eae5212b5963e1c28521cbf89a460c2c0a70ad1c3",
+  "boot.js": "182ac7217a1735e2d0c470ccef25f1d9502f293c5b3342dc1b469cca3907394f",
   "engine-worker.js": "e9ca2bfb3821fc789de5e33aa5ef519600b99f2fd862442f5160ca6b5cfef662",
   "engine/etecore/__init__.py": "5914f371eb44e59b36e8df85aeaca1c5dc6dff50f1ca3ec241b59043b21f9788",
   "engine/etecore/cascade.py": "3a5e4ea065245759a76949a592049783b8d1a683e23fa1b9ba8d1b237ee9df14",
@@ -33,7 +33,7 @@ self.M40 = {
   "vendor/pyodide/pyodide.js": "24a458425dcb4ea9836eb5ce26701d18cb769374e2b79247602ba605bf093278",
   "vendor/pyodide/python_stdlib.zip": "71fee17f88a6260ec8c9c7c063533ee59c021fdc88a1ce76247378d3c4a35f4c"
  },
- "cache": "minerador40-pwa-v1-9285d986fd9c",
+ "cache": "minerador40-pwa-v1-f79bf22189d2",
  "pyodide": "0.28.3",
- "revisao": "9285d986fd9c"
+ "revisao": "f79bf22189d2"
 };

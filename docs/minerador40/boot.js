@@ -828,14 +828,24 @@
   function comparar_com_servidor(local) {
     if (!navigator.onLine) {
       chip($("estado-paridade"), "paridade: só local (sem rede)");
-      registrar_log("paridade: só local (sem rede)", "alerta");
+      registrar_log("paridade: só local (sem rede)");
       return;
     }
     fetch("../api/health", { cache: "no-store" })
       .then(function (r) {
+        if (r.status === 404) {
+          // Deploy estático (Pages): nao existe servidor de paridade; um alerta
+          // permanente poluiria a experiencia PWA, entao o chip informa sem acusar.
+          chip($("estado-paridade"), "paridade: sem servidor neste deploy");
+          registrar_log("paridade: sem servidor neste deploy (estatico)");
+          return undefined;
+        }
         return r.ok ? r.json() : null;
       })
       .then(function (srv) {
+        if (srv === undefined) {
+          return;
+        }
         if (!srv || !srv.digests) {
           chip($("estado-paridade"), "paridade: servidor ausente");
           registrar_log("paridade: servidor ausente", "alerta");
