@@ -407,6 +407,7 @@ body.ete-vitrine-download {
    tipográfica explícita (não herda a fonte da página) e opacity 1. */
 .cc-reserva {
     box-sizing: border-box;
+    min-height: 90px; /* piso anti-CLS: a troca futura por iframe cabe na reserva */
     max-width: 900px;
     margin: 1.25rem auto 0;
     padding: 0.9rem 1.1rem;
