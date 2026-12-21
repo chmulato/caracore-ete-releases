@@ -145,6 +145,18 @@ main {
 }
 
 /*
+ * O registro vivo e o aviso de soberania vêm dobrados no telemóvel e abertos na tela grande. O
+ * invólucro nasce fechado — que é o estado do alvo: assim o telemóvel não come a tela nem antes
+ * de qualquer script rodar — e quem abre o desktop é o `ajustar_registro` do boot.js. Aqui o
+ * resumo fica invisível de propósito, para a tela grande não ganhar a barra que ela não tinha. O
+ * invólucro também não leva borda nem fundo no desktop: sem eles as margens dos filhos atravessam
+ * o `<details>` e a geometria da tela grande é a de hoje, medida em 1280x800.
+ */
+.m40-registro > summary {
+  display: none;
+}
+
+/*
  * Registro vivo do aparelho. O legado trazia um painel de log com hora e cor por nível
  * (`minerador.css:1693-1698`); aqui a cor vem do mesmo token que pinta os cartões de estado, e o
  * teto de altura é o que mantém o painel de um pulso só em vez de crescer para sempre.
@@ -195,18 +207,24 @@ main {
   text-shadow: 0 0 10px var(--erro-nevoa);
 }
 
+/*
+ * Em simulação de processo a área simulada fica sempre na parte superior da tela e o painel de
+ * controle e variáveis fica sempre abaixo dela. As abas e o palco vivem no mesmo invólucro para
+ * fixarem juntos: sem isto o palco rolaria para fora da tela no meio de uma curva de 40 linhas.
+ */
+.m40-topo {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0 0 12px;
+  background: var(--fundo);
+}
+
 nav.m40-abas {
   display: flex;
   gap: 6px;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   overflow-x: auto;
-  /*
-   * Fixa o topo da área rolável: o roteiro manda o aluno ir e voltar entre painéis no meio de
-   * uma curva de 40 linhas, e sem isto cada volta custava rolar até o cabeçalho no telemóvel.
-   */
-  position: sticky;
-  top: 0;
-  z-index: 1;
   background: var(--fundo);
 }
 
@@ -940,9 +958,246 @@ button.m40-secundario,
 button.m40-par,
 .m40-campo input,
 .m40-campo select,
+.m40-registro > summary,
 ul.m40-historico li,
 footer.m40-rodape a {
   min-height: 44px;
+}
+
+/*
+ * Palco esquemático do processo E.T.E.: cinco estações em linha com o cano entre elas. Os
+ * cartões seguem a linguagem dos `li.m40-passo` do roteiro (mesmos tokens, mesmo raio e a mesma
+ * borda esquerda de 4 px) para a casca não ganhar uma segunda identidade. O sinal de estação
+ * acesa não é só cor — o cartão muda de tom, ganha brilho e acende uma marca em texto, porque
+ * cor sozinha some no telemóvel do aluno e em leitor de tela cor não existe.
+ *
+ * A faixa leva só número e nome porque ela mora num bloco que nunca sai da tela: com o texto de
+ * cada estação dentro ela media 393 px em 1280x800 e 975 px em 360x640, e num telemóvel de 640 px
+ * isso cobriria a tela inteira. A moldura do processo foi para o painel Roteiro.
+ */
+.m40-palco {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 10px 12px;
+  margin: 0;
+}
+
+.m40-palco-titulo {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--texto);
+}
+
+.m40-palco-trilha {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.m40-estacao {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  background: var(--elevado);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--borda-hover);
+  border-radius: var(--raio-sm);
+  padding: 6px 8px;
+}
+
+/* O cano entre tanques: sai da borda do cartão e entra no próximo. No último não há cano.
+   O comprimento casa com o `gap: 8px` da trilha, senão o cano para no meio do vão. */
+.m40-estacao:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  width: 8px;
+  height: 2px;
+  background: var(--borda-hover);
+  transform: translateY(-50%);
+}
+
+.m40-estacao-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--painel);
+  color: var(--texto-fraco);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.m40-estacao-nome {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.82rem;
+  color: var(--texto);
+}
+
+/*
+ * A marca fica sempre reservada no cartão aceso (`visibility`, não `display`), para a faixa não
+ * dar um pulo de altura a cada troca de aba: com `display: none` o cartão aceso cresceria e a
+ * linha inteira do grid acompanharia.
+ */
+.m40-estacao-marca {
+  flex: 0 0 100%;
+  visibility: hidden;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ouro-nevoa);
+  color: var(--ouro-suave);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.m40-estacao-atual {
+  border-color: var(--ouro);
+  box-shadow: 0 0 12px var(--ouro-nevoa);
+}
+
+.m40-estacao-atual .m40-estacao-num {
+  border-color: var(--ouro);
+  background: var(--ouro-nevoa);
+  color: var(--ouro-suave);
+}
+
+.m40-estacao-atual .m40-estacao-marca {
+  visibility: visible;
+}
+
+/*
+ * A cascata de separadores dentro do cartão 4. O processo é um encadeamento e o cartão dizia só o
+ * nome; aqui ele mostra os três tanques da casa com as janelas de pH crescentes
+ * (`biblioteca.py:235-238`). Empilhada no desktop de propósito: o cartão mede 155 px e tem 134 px de
+ * dentro, enquanto os três tanques lado a lado mediram 347 px — deitados no cartão estreito eles
+ * dariam três linhas sem cano nenhum entre elas, e o encadeamento sumiria. Em pé, o cano fica entre
+ * um tanque e o próximo e a gota desce na direção do licor. Custou 46 px no bloco fixo: 222 → 268 px
+ * de uma tela de 800 px.
+ *
+ * A gota é a única animação da casca e morre no `prefers-reduced-motion` do fim deste arquivo, que
+ * agora alcança também os pseudo-elementos. O texto das janelas existe com ou sem ela — movimento é
+ * reforço, não portador de informação.
+ */
+.m40-cadeia {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 100%;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m40-cadeia-tanque {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 6px;
+  padding: 3px 6px;
+  border: 1px solid var(--borda);
+  border-left: 3px solid var(--ouro);
+  border-radius: var(--raio-sm);
+  background: var(--painel);
+}
+
+.m40-cadeia-nome {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  line-height: 1.25;
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+.m40-cadeia-ph {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  line-height: 1.25;
+  color: var(--ouro-suave);
+  white-space: nowrap;
+}
+
+/*
+ * O cano entre tanques: sai da base de um e entra no próximo. O comprimento casa com o `gap: 10px`
+ * da cascata, senão ele para no meio do vão — a mesma razão do cano horizontal da trilha.
+ */
+.m40-cadeia-tanque:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 3px;
+  height: 10px;
+  background: var(--borda-hover);
+  transform: translateX(-50%);
+}
+
+/* A gota desce do tanque de cima para o de baixo. É o movimento que lê como fluxo de licor. */
+.m40-cadeia-tanque:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ouro);
+  transform: translate(-50%, 0);
+  animation: m40-gota-cascata 1.6s ease-in infinite;
+}
+
+@keyframes m40-gota-cascata {
+  0% {
+    transform: translate(-50%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, 6px);
+    opacity: 0;
+  }
+}
+
+/* A mesma gota na horizontal, para a cascata deitada do telemóvel: ela percorre o cano que aponta
+   para a direita, que é a direção do licor nesse layout. */
+@keyframes m40-gota-trilho {
+  0% {
+    transform: translate(0, -50%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(6px, -50%);
+    opacity: 0;
+  }
 }
 
 /*
@@ -953,6 +1208,33 @@ footer.m40-rodape a {
   main {
     max-width: 100%;
     padding: 10px 12px 24px;
+  }
+
+  /* Registro e aviso dobrados. Juntos mediram 241 px de 640 px e empurravam o mapa para y=490 na
+     primeira carga; fechados ocupam só a barra do resumo, e um toque abre os dois. A barra leva a
+     mesma linguagem dos `.m40-ficha` do roteiro — filete de ouro à esquerda sobre cartão de
+     painel — para o telemóvel não ganhar uma segunda identidade. O vão de 14 px fica aqui e não na
+     regra de base porque no desktop o invólucro é transparente: margem nova ali somaria espaço
+     numa tela que hoje não tem. */
+  .m40-registro {
+    margin: 0 0 8px;
+  }
+
+  .m40-registro > summary {
+    display: list-item;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ouro);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--ouro);
+    border-radius: var(--raio);
+    background: var(--painel);
+  }
+
+  .m40-registro[open] > summary {
+    margin-bottom: 10px;
   }
 
   .m40-campos,
@@ -974,13 +1256,111 @@ footer.m40-rodape a {
   }
 
   header.m40-topeira {
-    padding: 12px;
+    padding: 10px 12px;
     gap: 10px;
+  }
+
+  /*
+   * O cromo acima do bloco fixo. Medido peça por peça em 360x640 ele custava 285 px e sobravam
+   * 136 px para os controles na primeira carga: cabeçalho 93 px, selos de estado 86 px em três
+   * linhas, barra 4 px, registro dobrado 50 px e 14 px de margem entre as peças.
+   *
+   * O corte é todo de geometria e devolveu 85 px: o bloco fixo começa em y=200 e sobram 221 px.
+   * As abas não foram cortadas porque estão presas em 44 px pela régua de alvo de toque em
+   * `styles.css:955` — apertar o preenchimento delas rendeu 4 px medidos, e não vale o risco. O
+   * logo de 36 px é o que põe o subtítulo numa linha só sem mudar a letra dele (o texto de 13,6 px
+   * cabia em 280 px e o logo de 46 px deixava 270). Os selos caem de três linhas para duas só com
+   * vão e preenchimento: encolher a fonte para 0,70rem rendia 1 px a mais, e letra ilegível não é
+   * economia. Nenhuma palavra sai da tela.
+   */
+  .m40-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .m40-estado {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .m40-chip {
+    padding: 2px 8px;
+  }
+
+  .m40-progresso {
+    margin-bottom: 8px;
   }
 
   ul.m40-historico li {
     flex-wrap: wrap;
     align-items: center;
+  }
+
+  /* Faixa em rolagem horizontal. Cinco cartões empilhados mediram 260 px de trilha e 326 px de
+     bloco fixo num telemóvel de 640 px — metade da tela para mostrar número e nome. Rolando na
+     horizontal o cartão aceso vem para o centro (`centralizar_palco` em boot.js) e o aluno desliza
+     para ver os outros. O documento não transborda: a faixa rola dentro de si, e a régua de 360 px
+     mede o documento. O cano horizontal do desktop vale aqui também, porque o vão entre cartões é
+     os mesmos 8 px. */
+  .m40-palco-trilha {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+  }
+
+  .m40-estacao {
+    flex: 0 0 60%;
+    scroll-snap-align: center;
+  }
+
+  /*
+   * O cartão 4 abre a faixa inteira no telemóvel: é o único com detalhe, e a faixa já rola na
+   * horizontal.
+   *
+   * Deitada porque em pé ela não cabe e, se cabesse, custaria caro. Com o cartão largo os três
+   * tanques lado a lado pediram 347 px e o cartão foi a 367 px — mais largo que a faixa de 310 px —
+   * deixando a cascata cortada nos dois lados mesmo centralizada; empilhados dentro de cada tanque
+   * ela pede 234 px e cabe com folga. E em pé, com o cartão largo, a cascata media 123 px e o bloco
+   * fixo ia a 307 px (48% da tela) contra 219 px (34,2%) deitado: 88 px a mais num bloco que é
+   * sempre visível.
+   */
+  .m40-estacao[data-estacao="4"] {
+    flex: 0 0 100%;
+  }
+
+  .m40-cadeia {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  /* Nome em cima da janela, e não lado a lado: é o que faz a cascata deitada pedir 234 px dentro dos
+     289 px do cartão, sem rolagem aninhada numa faixa que já rola. O cano passa a apontar para a
+     direita e a gota percorre o cano — a direção do licor neste layout. */
+  .m40-cadeia-tanque {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1px;
+  }
+
+  .m40-cadeia-tanque:not(:last-child)::after {
+    left: 100%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    width: 10px;
+    height: 3px;
+    transform: translateY(-50%);
+  }
+
+  .m40-cadeia-tanque:not(:last-child)::before {
+    left: 100%;
+    top: 50%;
+    animation: m40-gota-trilho 1.6s ease-in infinite;
   }
 }
 
@@ -1108,8 +1488,16 @@ footer.m40-rodape a {
   }
 }
 
+/*
+ * O seletor universal `*` NÃO casa pseudo-elemento. O cano e a gota da cascata de separadores moram
+ * num `::after` e num `::before`, então com `*` sozinho a gota continuaria animando para quem pediu
+ * menos movimento no sistema — medido nesta onda, não presumido. Os dois pseudo-elements entram na
+ * régua junto com os elementos.
+ */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }

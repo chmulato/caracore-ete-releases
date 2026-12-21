@@ -69,6 +69,22 @@
     el.scrollTop = el.scrollHeight;
   }
 
+  /* O registro vivo e o aviso de soberania vêm dobrados no telemóvel: juntos mediram 241 px de
+     640 px e empurravam o mapa para y=490 na primeira carga. O HTML nasce fechado — que é o
+     estado do alvo —, e quem abre a tela grande é aqui: sem isto o registro vivo sumiria da tela
+     grande, o que é pior do que um registro a mais na tela pequena. A quebra é a mesma de
+     `@media (max-width: 900px)` no styles.css, para os dois lados não discordarem. O listener é o
+     que resolve a rotação: um telemóvel em paisagem passa de 900 px (932 px num iPhone 15 Pro
+     Max) e, sem re-sincronizar, o registro ficaria escondido sem nenhuma barra para abrir. */
+  var QUERIE_TELEMOVEL = window.matchMedia("(max-width: 900px)");
+
+  function ajustar_registro() {
+    var alvo = $("registro-topo");
+    if (alvo) {
+      alvo.open = !QUERIE_TELEMOVEL.matches;
+    }
+  }
+
   /* ------------------------------------------------------------- trilha do roteiro */
   // Herda a trilha do desktop (`minerador_40/templates/index.html:62-79` + `renderTrail()`
   // `:1577-1590`): os cinco pontos acendem na mesma ordem em que os cartões `data-feito` acendem,
@@ -649,6 +665,46 @@
     });
   }
 
+  /* ------------------------------------------------- palco esquemático do processo E.T.E. */
+  // O mapa liga a aba à estação que ela está atuando. `historico` fica de fora de propósito:
+  // não é estação do processo, e a nota sob a faixa já diz isso — acender um cartão à toa
+  // ensinaria que guardar conta é etapa do refino. O destaque só pode nascer aqui porque
+  // `ir_para` é o único caminho que troca de painel; em qualquer outro lugar o mapa ficaria
+  // preso numa aba só. Definido antes de `ir_para` para que a guarda que lê o corpo dessa
+  // função continue vendo o array de painéis como primeira ocorrência.
+  var PALCO_DA_ABA = { roteiro: 1, "ph-otimo": 2, dosagem: 3, cascata: 4 };
+
+  /* No telemóvel a faixa rola na horizontal e o cartão aceso vem para o centro: sem isto o aluno
+     troca de aba e o destaque fica fora da vista, justamente quando ele precisa ver onde está na
+     cadeia. O caminho é o `scrollLeft` da trilha e nunca `scrollIntoView`, porque este rola a
+     página junto — no carregamento puxaria o palco para dentro da tela e o aluno perderia o
+     cabeçalho. No desktop a trilha não rola e a função não faz nada. */
+  function centralizar_palco(li) {
+    var trilha = li && li.parentElement;
+    if (!trilha || trilha.scrollWidth <= trilha.clientWidth) {
+      return;
+    }
+    var fora = li.getBoundingClientRect().left - trilha.getBoundingClientRect().left;
+    trilha.scrollLeft += fora - (trilha.clientWidth - li.offsetWidth) / 2;
+  }
+
+  function acender_palco(painel) {
+    var alvo = PALCO_DA_ABA[painel];
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".m40-palco-trilha .m40-estacao"),
+      function (li) {
+        var atual = li.getAttribute("data-estacao") === String(alvo);
+        li.classList.toggle("m40-estacao-atual", atual);
+        if (atual) {
+          li.setAttribute("aria-current", "step");
+          centralizar_palco(li);
+        } else {
+          li.removeAttribute("aria-current");
+        }
+      }
+    );
+  }
+
   function ir_para(painel) {
     Array.prototype.forEach.call(document.querySelectorAll("nav.m40-abas button"), function (b) {
       b.setAttribute("aria-selected", String(b.getAttribute("data-painel") === painel));
@@ -665,6 +721,7 @@
         marcar_passo(5);
       }
     }
+    acender_palco(painel);
   }
 
   function preencher(reg) {
@@ -1164,6 +1221,8 @@
       registrar_log("histórico indisponível: " + exc.message, "ruim");
     });
 
+  ajustar_registro();
+  QUERIE_TELEMOVEL.addEventListener("change", ajustar_registro);
   ligar_botoes();
   ligar_roteiro();
   ligar_deslizador();

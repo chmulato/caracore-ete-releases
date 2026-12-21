@@ -47,21 +47,98 @@
       <div class="m40-progresso" id="progresso" aria-hidden="true"><i></i></div>
 
       <!-- Registro vivo do que acontece **neste** aparelho: boot do motor, cache, cálculos e rede.
-           Só local: nada daqui sobe para servidor nenhum, igual ao histórico. -->
-      <div class="m40-vivo" id="log-vivo" role="log" aria-live="polite"></div>
+           Só local: nada daqui sobe para servidor nenhum, igual ao histórico.
+           Os dois blocos abaixo vêm dobrados no telemóvel: juntos mediram 241 px de 640 px
+           (37,7% da tela) e empurravam o mapa para y=490 na primeira carga — o aluno abria o
+           aplicativo e via texto, não o processo. Recolher em vez de cortar: o aviso é promessa do
+           produto e o registro é a única trilha do que o aparelho fez, e os dois continuam a um
+           toque. Quem abre a tela grande é o `ajustar_registro` do boot.js, para a tela de hoje
+           não ganhar uma barra a mais. -->
+      <details class="m40-registro" id="registro-topo">
+        <summary class="m40-registro-diz">Registro vivo e aviso de acesso</summary>
+        <div class="m40-vivo" id="log-vivo" role="log" aria-live="polite"></div>
+        <p class="m40-aviso-soberania">
+          Acesso livre, sem cadastro e sem trava de hardware: os mesmos números do desktop,
+          calculados aqui dentro. Nada sai deste aparelho.
+        </p>
+      </details>
 
-      <p class="m40-aviso-soberania">
-        Acesso livre, sem cadastro e sem trava de hardware: os mesmos números do desktop,
-        calculados aqui dentro. Nada sai deste aparelho.
-      </p>
+      <!-- Bloco fixo do topo. Em simulação de processo a área simulada fica sempre na parte
+           superior da tela e o painel de controle e variáveis fica sempre abaixo dela: as abas e
+           o palco vivem no mesmo invólucro para fixarem juntos, e os controles rolam por baixo.
+           Se o palco saísse daqui, o mapa sumiria no meio da conta. -->
+      <div class="m40-topo">
+        <nav class="m40-abas" role="tablist">
+          <button type="button" role="tab" data-painel="roteiro" aria-selected="false">Roteiro</button>
+          <button type="button" role="tab" data-painel="ph-otimo" aria-selected="true">pH ótimo</button>
+          <button type="button" role="tab" data-painel="dosagem" aria-selected="false">Dosagem</button>
+          <button type="button" role="tab" data-painel="cascata" aria-selected="false">Cascata</button>
+          <button type="button" role="tab" data-painel="historico" aria-selected="false">Histórico</button>
+        </nav>
 
-      <nav class="m40-abas" role="tablist">
-        <button type="button" role="tab" data-painel="roteiro" aria-selected="false">Roteiro</button>
-        <button type="button" role="tab" data-painel="ph-otimo" aria-selected="true">pH ótimo</button>
-        <button type="button" role="tab" data-painel="dosagem" aria-selected="false">Dosagem</button>
-        <button type="button" role="tab" data-painel="cascata" aria-selected="false">Cascata</button>
-        <button type="button" role="tab" data-painel="historico" aria-selected="false">Histórico</button>
-      </nav>
+        <!-- Palco esquemático do processo E.T.E.: faixa de só número e nome. Com o texto de cada
+             estação dentro, o palco media 393 px em 1280x800 e 975 px em 360x640 — num telemóvel
+             de 640 px isso cobriria a tela inteira e não sobraria nada para os controles, que é
+             justamente o que a regra do topo proíbe. A moldura do processo (tanques, estágios,
+             decantação, captura de sólidos e balanço de massa; PLS entrando e óxido de terras
+             raras saindo; o sobrenadante que alimenta o estágio seguinte) mora no <details> do
+             painel Roteiro, que é a aba didática — guardar o texto, não jogá-lo fora. Fontes:
+             `aulas/MODULO_00_INTRODUCAO.md:26-28` e `aulas/MODULO_04_A_ENGENHARIA.md:24-27`.
+             Nada aqui lê payload do motor: é mapa, não resultado — por isso o palco não entra na
+             régua da guarda "a casca só exibe o que o motor devolve". -->
+        <section class="m40-palco" aria-labelledby="palco-titulo">
+          <h2 class="m40-palco-titulo" id="palco-titulo">O processo E.T.E. nesta máquina</h2>
+          <ol class="m40-palco-trilha">
+            <li class="m40-estacao" data-estacao="1">
+              <span class="m40-estacao-num" aria-hidden="true">1</span>
+              <h3 class="m40-estacao-nome">PLS entra</h3>
+              <span class="m40-estacao-marca">você está aqui</span>
+            </li>
+            <li class="m40-estacao" data-estacao="2">
+              <span class="m40-estacao-num" aria-hidden="true">2</span>
+              <h3 class="m40-estacao-nome">Janela de pH</h3>
+              <span class="m40-estacao-marca">você está aqui</span>
+            </li>
+            <li class="m40-estacao" data-estacao="3">
+              <span class="m40-estacao-num" aria-hidden="true">3</span>
+              <h3 class="m40-estacao-nome">Reagente na conta</h3>
+              <span class="m40-estacao-marca">você está aqui</span>
+            </li>
+            <li class="m40-estacao" data-estacao="4">
+              <span class="m40-estacao-num" aria-hidden="true">4</span>
+              <h3 class="m40-estacao-nome">Tanques em série</h3>
+              <span class="m40-estacao-marca">você está aqui</span>
+              <!-- A cascata que o nome só anunciava. Ordem e janelas são as da casa:
+                   `minerador_40/biblioteca.py:235-238` descreve `decantador_serie` como «cascata de
+                   tanques ajustados para janelas de pH crescentes: Fe/Al → metais base → terras
+                   raras», com `fase_fe_al` em pH 3–4, `fase_metais_base` em 6–7 e
+                   `fase_terras_raras` em 9–10. Markup estático de propósito: o palco é mapa, não
+                   resultado (comentário acima), então o número de estágios que a conta devolve não
+                   entra aqui. O cano entre os tanques leva uma gota — é o movimento que mostra para
+                   que lado o licor anda, e ele morre no `prefers-reduced-motion` do styles.css. -->
+              <ol class="m40-cadeia" aria-label="Cascata de separadores, de pH crescente">
+                <li class="m40-cadeia-tanque">
+                  <span class="m40-cadeia-nome">Fe/Al</span>
+                  <span class="m40-cadeia-ph">pH 3–4</span>
+                </li>
+                <li class="m40-cadeia-tanque">
+                  <span class="m40-cadeia-nome">metais base</span>
+                  <span class="m40-cadeia-ph">pH 6–7</span>
+                </li>
+                <li class="m40-cadeia-tanque">
+                  <span class="m40-cadeia-nome">terras raras</span>
+                  <span class="m40-cadeia-ph">pH 9–10</span>
+                </li>
+              </ol>
+            </li>
+            <li class="m40-estacao" data-estacao="5">
+              <span class="m40-estacao-num" aria-hidden="true">5</span>
+              <h3 class="m40-estacao-nome">Óxidos de terras raras</h3>
+              <span class="m40-estacao-marca">você está aqui</span>
+            </li>
+          </ol>
+        </section>
+      </div>
 
       <section class="m40-painel" id="painel-roteiro" hidden>
         <h2>Roteiro de estudo</h2>
@@ -160,6 +237,27 @@
             </div>
           </li>
         </ol>
+        <!-- A moldura do processo que a faixa do topo não tem espaço para carregar. Guardar o
+             texto em vez de jogá-lo fora: a guarda 36 exige que o Roteiro carregue estas marcas. -->
+        <details class="m40-ficha">
+          <summary>O processo E.T.E. por trás da faixa do topo</summary>
+          <p>
+            Tanques, estágios, decantação, captura de sólidos e balanço de massa — a arquitetura de
+            uma <strong>estação de tratamento</strong>, com <strong>PLS</strong> (solução rica de
+            lixiviação) entrando e <strong>óxido de terras raras</strong> saindo. Os cinco passos
+            acima percorrem essa cadeia na ordem em que ela acontece.
+          </p>
+          <p>
+            No estágio (i) o <strong>sobrenadante</strong> alimenta o estágio (i+1) e o lodo é o
+            produto intermediário capturado; é por isso que a cascata pergunta quantos estágios
+            bastam. Os metais chegam dissolvidos na solução rica — no par do roteiro, Nd=0,02 e
+            Mg=0,005 mol/L — e o precipitado vira produto: receita, margem, ROI e payback na ponta.
+          </p>
+          <p>
+            O histórico não é estação do processo: é onde as contas já feitas ficam guardadas neste
+            aparelho.
+          </p>
+        </details>
         <details class="m40-ficha">
           <summary>As contas por trás dos cinco passos</summary>
           <p>
