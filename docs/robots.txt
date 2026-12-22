@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap da frente ETE Ouro 4.0 - Minerador 4.0 (páginas públicas de conteúdo; stubs da wiki e o painel interno de licenças ficam fora dele)
+Sitemap: https://ete.caracore.com.br/sitemap.xml
