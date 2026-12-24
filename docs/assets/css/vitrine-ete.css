@@ -402,9 +402,9 @@ body.ete-vitrine-download {
 }
 
 /* ── Reserva de anúncio · componente canônico PR/SC ────────────────────────────
-   Cartão estático de monetização futura: sem iframe, sem script de anúncio, com
-   o corredor regional visível no corpo do cartão (não em comentário). Pilha
-   tipográfica explícita (não herda a fonte da página) e opacity 1. */
+   Motor ligado por cc-anuncio.js: com o visitante online, o script do Google AdSense
+   entra; offline, recusado ou sem unidade publicada, fica o aviso da casa. O
+   corredor regional segue visível no corpo do cartão. Opacity 1. */
 .cc-reserva {
     box-sizing: border-box;
     min-height: 90px; /* piso anti-CLS: a troca futura por iframe cabe na reserva */
