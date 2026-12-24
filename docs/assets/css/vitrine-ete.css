@@ -446,3 +446,20 @@ body.ete-vitrine-download {
 .ete-portal-index .cc-reserva-link {
     color: #93c5fd;
 }
+/* Estado e botao do cartao de anuncio (opt-in de consentimento). */
+.cc-reserva-estado { display: inline; }
+.cc-reserva-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    min-height: 44px;
+    margin-left: 0.35rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid #64748b;
+    border-radius: 9px;
+    background: rgba(100, 116, 139, 0.14);
+    color: #1d4ed8;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
