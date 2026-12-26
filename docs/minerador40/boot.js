@@ -853,7 +853,7 @@
     });
   }
 
-  /* ------------------------------------------------------------- servidor × local */
+  /* -------------------------------------------------------------- saúde do núcleo */
   function conferirSaude() {
     pedir("health", {}).then(function (resp) {
       if (!resp.ok) {
@@ -878,53 +878,7 @@
       if (perfis && c.perfis && c.perfis.length) {
         perfis.textContent = c.perfis.join(", ");
       }
-      comparar_com_servidor(c);
     });
-  }
-
-  function comparar_com_servidor(local) {
-    if (!navigator.onLine) {
-      chip($("estado-paridade"), "dados: só neste aparelho");
-      registrar_log("dados: só neste aparelho (sem rede)");
-      return;
-    }
-    fetch("../api/health", { cache: "no-store" })
-      .then(function (r) {
-        if (r.status === 404) {
-          // Deploy estático (Pages): nao existe servidor de paridade; um alerta
-          // permanente poluiria a experiencia PWA, entao o chip informa sem acusar.
-          chip($("estado-paridade"), "dados: sem servidor aqui");
-          registrar_log("dados: sem servidor aqui (site estático)");
-          return undefined;
-        }
-        return r.ok ? r.json() : null;
-      })
-      .then(function (srv) {
-        if (srv === undefined) {
-          return;
-        }
-        if (!srv || !srv.digests) {
-          chip($("estado-paridade"), "dados: servidor ausente");
-          registrar_log("dados: servidor ausente", "alerta");
-          return;
-        }
-        var iguais = Object.keys(local.digests).every(function (k) {
-          return srv.digests[k] === local.digests[k];
-        });
-        chip(
-          $("estado-paridade"),
-          iguais ? "dados: iguais aos do servidor" : "dados: diferentes do servidor",
-          iguais ? "ok" : "ruim"
-        );
-        registrar_log(
-          iguais ? "dados: mesmos digestos do servidor" : "dados: os digestos diferem do servidor",
-          iguais ? "ok" : "ruim"
-        );
-      })
-      .catch(function () {
-        chip($("estado-paridade"), "dados: servidor inacessível");
-        registrar_log("dados: servidor inacessível", "alerta");
-      });
   }
 
   /* ------------------------------------------------------------------------ boot */
