@@ -23,7 +23,7 @@ self.M40 = {
   "icones/caracol-192.png": "6a384d71bb016738e00a7cbc58dddfef50fa91c26035e8d0e25c9bee252d948f",
   "icones/caracol-512.png": "2c48a6976f968eef671485021fd08a9ebdc555c89fca1c17539853267197f116",
   "icones/caracol.svg": "19fc9f73d053664c3cef9396e78542ba299852fee28522a9e66a7d292ea6cb70",
-  "index.html": "483a667dc7705e4a414886687202d55d44ba4c7c73c3992fadd84431ec3bde64",
+  "index.html": "28d82b48de11b9ef1645f11e07f62e3f5eec010730b07e4298dd1802efb6e3a2",
   "manifest.webmanifest": "866a41ac93b6b2d61e87ca529fed78a833e397ab2b1194a992d7e78203529251",
   "styles.css": "704423bf7fb7e90c9ebc59377583910dfb08246555289f3183a5af9f27b534f9",
   "sw.js": "d8441f50401cd2ab7d8e51a7e411c6a12d6b743dd3f24aa7fb35cc6997169b27",
@@ -33,7 +33,7 @@ self.M40 = {
   "vendor/pyodide/pyodide.js": "24a458425dcb4ea9836eb5ce26701d18cb769374e2b79247602ba605bf093278",
   "vendor/pyodide/python_stdlib.zip": "71fee17f88a6260ec8c9c7c063533ee59c021fdc88a1ce76247378d3c4a35f4c"
  },
- "cache": "minerador40-pwa-v1-4ea20788d7c6",
+ "cache": "minerador40-pwa-v1-e9c217cbcc0f",
  "pyodide": "0.28.3",
- "revisao": "4ea20788d7c6"
+ "revisao": "e9c217cbcc0f"
 };
