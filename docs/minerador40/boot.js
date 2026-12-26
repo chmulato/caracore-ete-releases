@@ -858,14 +858,14 @@
     pedir("health", {}).then(function (resp) {
       if (!resp.ok) {
         var codigo = (resp.corpo || {}).codigo || "indisponível";
-        chip($("estado-nucleo"), "núcleo: " + codigo, "ruim");
-        registrar_log("núcleo indisponível: " + codigo, "ruim");
+        chip($("estado-nucleo"), "tabela: " + codigo, "ruim");
+        registrar_log("tabela indisponível: " + codigo, "ruim");
         return;
       }
       var c = resp.corpo;
-      chip($("estado-nucleo"), "núcleo: " + c.metais + " metais", "ok");
+      chip($("estado-nucleo"), "tabela: " + c.metais + " metais", "ok");
       registrar_log(
-        "núcleo: " + c.metais + " metais e " + (c.perfis || []).length + " perfis de carga",
+        "tabela: " + c.metais + " metais e " + (c.perfis || []).length + " perfis de carga",
         "ok"
       );
       // O roteiro cita a tabela real do pacote: contar no núcleo é o que impede o texto
@@ -884,8 +884,8 @@
 
   function comparar_com_servidor(local) {
     if (!navigator.onLine) {
-      chip($("estado-paridade"), "paridade: só local (sem rede)");
-      registrar_log("paridade: só local (sem rede)");
+      chip($("estado-paridade"), "dados: só neste aparelho");
+      registrar_log("dados: só neste aparelho (sem rede)");
       return;
     }
     fetch("../api/health", { cache: "no-store" })
@@ -893,8 +893,8 @@
         if (r.status === 404) {
           // Deploy estático (Pages): nao existe servidor de paridade; um alerta
           // permanente poluiria a experiencia PWA, entao o chip informa sem acusar.
-          chip($("estado-paridade"), "paridade: sem servidor neste deploy");
-          registrar_log("paridade: sem servidor neste deploy (estatico)");
+          chip($("estado-paridade"), "dados: sem servidor aqui");
+          registrar_log("dados: sem servidor aqui (site estático)");
           return undefined;
         }
         return r.ok ? r.json() : null;
@@ -904,8 +904,8 @@
           return;
         }
         if (!srv || !srv.digests) {
-          chip($("estado-paridade"), "paridade: servidor ausente");
-          registrar_log("paridade: servidor ausente", "alerta");
+          chip($("estado-paridade"), "dados: servidor ausente");
+          registrar_log("dados: servidor ausente", "alerta");
           return;
         }
         var iguais = Object.keys(local.digests).every(function (k) {
@@ -913,17 +913,17 @@
         });
         chip(
           $("estado-paridade"),
-          iguais ? "paridade: igual ao servidor" : "paridade: dados DIFEREM",
+          iguais ? "dados: iguais aos do servidor" : "dados: diferentes do servidor",
           iguais ? "ok" : "ruim"
         );
         registrar_log(
-          iguais ? "paridade: mesmos digestos do servidor" : "paridade: dados DIFEREM do servidor",
+          iguais ? "dados: mesmos digestos do servidor" : "dados: os digestos diferem do servidor",
           iguais ? "ok" : "ruim"
         );
       })
       .catch(function () {
-        chip($("estado-paridade"), "paridade: servidor inacessível");
-        registrar_log("paridade: servidor inacessível", "alerta");
+        chip($("estado-paridade"), "dados: servidor inacessível");
+        registrar_log("dados: servidor inacessível", "alerta");
       });
   }
 

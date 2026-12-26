@@ -1,7 +1,7 @@
 {
-  "name": "Campo Largo: Minerador 4.0 (offline)",
+  "name": "Minerador 4.0 — Caracol Lab (off-line)",
   "short_name": "Minerador 4.0",
-  "description": "Cálculo de separação, dosagem e refino de terras raras no navegador, sem servidor e sem licença de hardware. Produto da Caracol Lab Escola e Aprendizado, com suporte técnico da Cara Core Informática por WhatsApp e Telegram.",
+  "description": "Estude a separação de terras raras por pH no seu próprio aparelho: pH ótimo de separação, dosagem de reagente e cascata de refino, sem servidor, sem cadastro e sem licença de hardware. Produto da Caracol Lab Escola e Aprendizado, com suporte técnico da Cara Core Informática por WhatsApp e Telegram.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",
@@ -11,7 +11,7 @@
   "orientation": "portrait-primary",
   "background_color": "#0a0c0e",
   "theme_color": "#0a0c0e",
-  "categories": ["utilities", "education", "productivity"],
+  "categories": ["education", "utilities", "productivity"],
   "icons": [
     {
       "src": "icones/caracol-192.png",
