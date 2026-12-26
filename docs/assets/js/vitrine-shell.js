@@ -11,11 +11,11 @@
 
   var items = [
     { href: 'index.html', label: 'Portal' },
-    { href: 'investidores_onepager.html', label: 'Negócio' },
-    { href: 'download.html', label: 'Download' },
+    { href: 'https://ete.caracore.com.br/minerador40/index.html', label: 'Abrir grátis' },
     { href: 'instalacao_multiplataforma.html', label: 'Instalação' },
-    { href: 'mvp_financeiro_v1.html', label: 'MVP financeiro' },
     { href: 'prototipo_degustacao_minerador.html', label: 'Degustação' },
+    { href: 'legado.html', label: 'Acervo' },
+    { href: 'download.html', label: 'Instalador legado' },
     { href: 'canal-feedback.html', label: 'Feedback' }
   ];
 
